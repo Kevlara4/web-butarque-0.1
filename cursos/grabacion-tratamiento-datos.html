@@ -1,0 +1,852 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ADGG0508 | Operaciones de grabación y tratamiento de datos y documentos - Butarque</title>
+
+    <link rel="stylesheet" href="../css/estilos.css">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <style>
+        /* =====================================
+           FICHA DE CURSO
+        ===================================== */
+
+        .course-detail {
+            padding: 45px 0 0;
+        }
+
+        .course-detail-container {
+            max-width: 1150px;
+            margin: auto;
+            padding: 0 20px;
+        }
+
+        /* CABECERA DEL CURSO */
+
+        .course-detail-hero {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .course-detail-image {
+            width: 100%;
+            height: 260px;
+            object-fit: cover;
+            border-radius: 18px;
+            display: block;
+            margin-bottom: 25px;
+        }
+
+        .course-detail-label {
+            display: inline-block;
+            background: #ffe4dc;
+            color: #a91619;
+            padding: 8px 17px;
+            border-radius: 30px;
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+
+        .course-detail-hero h1 {
+            color: #342d2c;
+            font-size: clamp(25px, 4vw, 36px);
+            line-height: 1.2;
+            margin: 0 auto 15px;
+            max-width: 900px;
+        }
+
+        .course-detail-subtitle {
+            color: #716664;
+            font-size: 15px;
+            line-height: 1.7;
+            max-width: 750px;
+            margin: auto;
+        }
+
+        .course-detail-subtitle strong {
+            color: #a91619;
+        }
+
+        /* DISTRIBUCIÓN PRINCIPAL */
+
+        .course-detail-layout {
+            display: grid;
+            grid-template-columns: minmax(0, 1.8fr) minmax(260px, .85fr);
+            gap: 35px;
+            align-items: start;
+            margin-bottom: 45px;
+        }
+
+        /* CONTENIDO IZQUIERDO */
+
+        .course-detail-content {
+            min-width: 0;
+        }
+
+        .course-detail-section {
+            margin: 0 0 24px;
+            padding: 0;
+        }
+
+        .course-detail-content > .course-detail-section:first-child {
+            margin-top: 0;
+        }
+
+        .course-detail-content > .course-detail-section h2 {
+            margin-top: 0;
+        }
+
+        .course-detail-section h2 {
+            color: #315d83;
+            font-size: 22px;
+            margin: 0 0 13px;
+            padding-bottom: 9px;
+            border-bottom: 2px solid #e8eff4;
+        }
+
+        .course-detail-section p {
+            color: #514846;
+            font-size: 15px;
+            line-height: 1.7;
+            margin: 0 0 12px;
+        }
+
+        .course-detail-section ul {
+            padding-left: 22px;
+            margin: 10px 0 0;
+        }
+
+        .course-detail-section li {
+            color: #514846;
+            font-size: 14px;
+            line-height: 1.65;
+            margin-bottom: 6px;
+        }
+
+        /* MÓDULOS */
+
+        .course-module {
+            background: #fffaf8;
+            border: 1px solid #f0dfd9;
+            border-radius: 12px;
+            padding: 17px 19px;
+            margin-bottom: 13px;
+        }
+
+        .course-module h3 {
+            color: #a91619;
+            font-size: 16px;
+            margin: 0 0 9px;
+        }
+
+        .course-module-hours {
+            display: inline-block;
+            background: #ffe4dc;
+            color: #8f292b;
+            border-radius: 20px;
+            padding: 4px 10px;
+            font-size: 12px;
+            font-weight: 700;
+            margin-left: 5px;
+        }
+
+        .course-module ul {
+            margin-top: 8px;
+        }
+
+        /* PANEL LATERAL */
+
+        .course-detail-sidebar {
+            background: #f5f5f5;
+            border-radius: 18px;
+            padding: 25px;
+
+            position: static;
+            max-height: none;
+            overflow: visible;
+            align-self: start;
+        }
+
+        .course-sidebar-summary {
+            text-align: center;
+            padding-bottom: 22px;
+            border-bottom: 1px solid #dedede;
+        }
+
+        .course-sidebar-summary h2 {
+            color: #a91619;
+            font-size: 19px;
+            margin: 0 0 12px;
+        }
+
+        .course-sidebar-summary p {
+            color: #625a58;
+            font-size: 14px;
+            line-height: 1.6;
+            margin: 0;
+        }
+
+        .course-sidebar-data {
+            padding: 20px 0;
+            text-align: center;
+        }
+
+        .course-sidebar-item {
+            padding: 13px 0;
+            border-bottom: 1px solid #dedede;
+        }
+
+        .course-sidebar-item:last-child {
+            border-bottom: none;
+        }
+
+        .course-sidebar-item i {
+            display: block;
+            color: #bd6264;
+            font-size: 21px;
+            margin-bottom: 7px;
+        }
+
+        .course-sidebar-item span {
+            display: block;
+            color: #716664;
+            font-size: 12px;
+            margin-bottom: 4px;
+        }
+
+        .course-sidebar-item strong {
+            color: #342d2c;
+            font-size: 15px;
+        }
+
+        /* LOGOTIPOS */
+
+        .course-sidebar-logos {
+            border-top: 1px solid #dedede;
+            padding-top: 20px;
+            text-align: center;
+        }
+
+        .course-sidebar-logos h3 {
+            color: #716664;
+            font-size: 13px;
+            margin: 0 0 15px;
+        }
+
+        .course-sidebar-logos img {
+            max-width: 100%;
+            max-height: 85px;
+            object-fit: contain;
+            margin: 8px auto;
+            display: block;
+        }
+
+        /* INSCRIPCIÓN */
+
+        .course-inscription-box {
+            background: #fff5f1;
+            border: 1px solid #f0dfd9;
+            border-radius: 14px;
+            padding: 20px;
+            margin-top: 15px;
+        }
+
+        .course-inscription-box h3 {
+            color: #a91619;
+            font-size: 16px;
+            margin: 0 0 10px;
+        }
+
+        .course-inscription-box p {
+            margin-bottom: 8px;
+        }
+
+        .course-contact-links a {
+            color: #a91619;
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        .course-contact-links a:hover {
+            text-decoration: underline;
+        }
+
+        /* BOTÓN DE SOLICITUD */
+
+        .course-detail-cta {
+            margin: 10px 0 45px;
+            text-align: center;
+        }
+
+        .course-detail-cta a {
+            display: block;
+            width: 100%;
+            max-width: 600px;
+            margin: auto;
+            background: #ffa09f;
+            color: #342d2c;
+            padding: 18px 25px;
+            border-radius: 12px;
+            text-decoration: none;
+            font-size: 17px;
+            font-weight: 700;
+            transition: .25s ease;
+        }
+
+        .course-detail-cta a:hover {
+            background: #ffd0b6;
+            transform: translateY(-2px);
+        }
+
+        /* CURSOS RELACIONADOS */
+
+        .related-courses {
+            background: #f5f5f5;
+            padding: 40px 0 50px;
+        }
+
+        .related-courses h2 {
+            text-align: center;
+            color: #315d83;
+            font-size: 26px;
+            margin: 0 0 28px;
+        }
+
+        .related-courses-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 20px;
+        }
+
+        .related-course-card {
+            background: white;
+            border-radius: 13px;
+            overflow: hidden;
+            text-decoration: none;
+            color: inherit;
+            box-shadow: 0 5px 18px rgba(0,0,0,.06);
+            transition: .25s ease;
+        }
+
+        .related-course-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,.1);
+        }
+
+        .related-course-card img {
+            width: 100%;
+            height: 145px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .related-course-info {
+            padding: 16px;
+        }
+
+        .related-course-info h3 {
+            color: #a91619;
+            font-size: 15px;
+            line-height: 1.4;
+            margin: 0 0 9px;
+        }
+
+        .related-course-info p {
+            color: #716664;
+            font-size: 13px;
+            line-height: 1.5;
+            margin: 0;
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 900px) {
+            .course-detail-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .course-detail-sidebar {
+                position: static;
+            }
+
+            .related-courses-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 560px) {
+            .course-detail {
+                padding-top: 25px;
+            }
+
+            .course-detail-image {
+                height: 190px;
+            }
+
+            .course-detail-section h2 {
+                font-size: 20px;
+            }
+
+            .related-courses-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .related-course-card {
+                display: grid;
+                grid-template-columns: 115px 1fr;
+            }
+
+            .related-course-card img {
+                height: 100%;
+                min-height: 125px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- CABECERA -->
+
+
+<header>
+    <div class="container navbar">
+
+        <!-- LOGOTIPO -->
+        <a href="../index.html" class="brand">
+            <img src="../Logo.png" alt="Centro de Formación Butarque">
+        </a>
+
+        <!-- NAVEGACIÓN -->
+        <nav class="nav-links" id="navLinks">
+
+            <a href="../index.html">Inicio</a>
+
+            <a href="../quienes-somos.html">Quiénes somos</a>
+
+            <!-- CURSOS GRATUITOS -->
+            <div class="nav-dropdown">
+
+                <a href="../cursos-gratuitos.html" class="nav-dropdown-toggle">
+                    Cursos gratuitos
+                </a>
+
+                <button class="dropdown-arrow-button"
+                        id="coursesDropdown"
+                        aria-label="Desplegar cursos gratuitos"
+                        aria-expanded="false"
+                        aria-controls="coursesSubmenu">
+                    ▾
+                </button>
+
+                <div class="dropdown-menu" id="coursesSubmenu">
+
+                    <a href="../cursos-desempleados.html">
+                        Desempleados
+                    </a>
+
+                    <a href="../cursos-trabajadores.html">
+                        Trabajadores
+                    </a>
+
+                </div>
+
+            </div>
+
+            <a href="../cursos-privados.html">Cursos privados</a>
+
+            <!-- CAMPUS -->
+            <a href="https://campusempleabilidad.com/centroestudiosbutarque/"
+               class="campus-link"
+               target="_blank"
+               rel="noopener noreferrer">
+                Ir al Campus
+            </a>
+
+            <a href="../contacto.html">Contacto</a>
+
+        </nav>
+
+        <!-- ACCIONES -->
+        <div class="nav-actions">
+
+            <!-- REDES SOCIALES -->
+            <div class="social-links">
+
+                <a href="https://www.instagram.com/"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   aria-label="Instagram">
+                    <i class="fa-brands fa-instagram"></i>
+                </a>
+
+                <a href="https://www.facebook.com/"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   aria-label="Facebook">
+                    <i class="fa-brands fa-facebook-f"></i>
+                </a>
+
+                <a href="https://x.com/"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   aria-label="X">
+                    <i class="fa-brands fa-x-twitter"></i>
+                </a>
+
+            </div>
+
+            <!-- WHATSAPP -->
+            <a class="whatsapp-link"
+               href="https://wa.me/34601251211"
+               target="_blank"
+               rel="noopener noreferrer"
+               aria-label="Escribir por WhatsApp">
+
+                <i class="fa-brands fa-whatsapp"></i>
+
+            </a>
+
+            <!-- TELÉFONO -->
+            <a class="phone-link" href="tel:+34601251211">
+                ☎ 601 251 211
+            </a>
+
+            <!-- MENÚ MÓVIL -->
+            <button class="menu-button"
+                    id="menuButton"
+                    aria-label="Abrir menú"
+                    aria-expanded="false">
+                ☰
+            </button>
+
+        </div>
+
+    </div>
+</header>
+
+
+
+
+
+<main class="course-detail">
+
+    <section class="course-detail-container">
+
+        <div class="course-detail-hero">
+            <!-- Añadir aquí la imagen promocional del curso cuando esté disponible. -->
+            <span class="course-detail-label">CURSOS GRATUITOS · TRABAJADORES</span>
+            <h1>(ADGG0508) Operaciones de grabación y tratamiento de datos y documentos</h1>
+            <p class="course-detail-subtitle">
+                Certificado Profesional de nivel 1. Formación subvencionada,
+                impartida online a través del Campus Virtual.
+            </p>
+        </div>
+
+        <div class="course-detail-layout">
+            <div class="course-detail-content">
+
+                <section class="course-detail-section">
+                    <h2>Objetivos del curso</h2>
+                    <p>
+                        Realizar operaciones de grabación de datos, así como transcribir,
+                        reproducir y archivar la información y documentación requeridas
+                        en las tareas administrativas y de gestión, de acuerdo con
+                        instrucciones, normativa y procedimientos establecidos, de forma
+                        coordinada y con criterios de calidad, productividad, seguridad
+                        y respeto al medio ambiente.
+                    </p>
+                    <p>
+                        Los Certificados Profesionales de Grado C acreditan oficialmente
+                        las competencias profesionales que capacitan para desarrollar
+                        una actividad laboral. Su expedición corresponde a la Administración
+                        competente y tienen validez en todo el territorio nacional.
+                    </p>
+                    <p>
+                        <a href="https://www.sepe.es/HomeSepe/dam/SiteSepe/contenidos/personas/formacion/certificados_de_profesionalidad/pdf/fichasCertificados/IFCD0110_ficha.pdf"
+                           target="_blank" rel="noopener noreferrer">
+                            Descargar ficha oficial del curso (SEPE)
+                        </a>
+                    </p>
+                </section>
+
+                <section class="course-detail-section">
+                    <h2>Contenidos formativos</h2>
+                    <p>
+                        El programa tiene una duración total de 440 horas y se estructura
+                        en tres módulos formativos y un módulo de prácticas profesionales
+                        no laborales.
+                    </p>
+
+                    <article class="course-module">
+                        <h3>MF0973_1. Grabación de datos</h3>
+                        <span class="course-module-hours">90 horas</span>
+                        <ul>
+                            <li>Organización y mantenimiento del puesto de trabajo y los terminales informáticos en el proceso de grabación de datos.</li>
+                            <li>La actuación personal y profesional en el entorno de trabajo de la actividad de grabación de datos.</li>
+                            <li>Aplicación de técnicas mecanográficas en teclados extendidos de terminales informáticos.</li>
+                            <li>Aplicación de técnicas mecanográficas en teclados numéricos de terminales informáticos.</li>
+                            <li>Utilización de técnicas de corrección y aseguramiento de resultados.</li>
+                        </ul>
+                    </article>
+
+                    <article class="course-module">
+                        <h3>MF0974_1. Tratamiento de datos y documentos</h3>
+                        <span class="course-module-hours">150 horas</span>
+
+                        <h4>UF0510. Procesadores de texto y presentaciones de información básicos</h4>
+                        <span class="course-module-hours">60 horas</span>
+                        <ul>
+                            <li>La aplicación de tratamiento de texto.</li>
+                            <li>Configuración, visualización e impresión de documentos en diferentes soportes.</li>
+                            <li>Utilización de las diferentes posibilidades para mejorar el aspecto del texto.</li>
+                            <li>Creación de tablas sencillas, uso y manejo.</li>
+                            <li>Diseño, organización y archivo de las presentaciones gráficas.</li>
+                            <li>Objetos.</li>
+                        </ul>
+
+                        <h4>UF0511. Tratamiento básico de texto y hojas de cálculo</h4>
+                        <span class="course-module-hours">50 horas</span>
+                        <ul>
+                            <li>La aplicación de hoja de cálculo.</li>
+                            <li>Edición y modificación de datos.</li>
+                            <li>Fórmulas y funciones básicas.</li>
+                            <li>Inserción de gráficos elementales.</li>
+                            <li>Impresión, ordenación, filtrado y protección básica de hojas y libros.</li>
+                        </ul>
+
+                        <h4>UF0512. Transmisión de información por medios convencionales e informáticos</h4>
+                        <span class="course-module-hours">40 horas</span>
+                        <ul>
+                            <li>Conexión y funcionamiento operativo del equipamiento informático.</li>
+                            <li>Transmisión interna personal de documentación.</li>
+                            <li>Transmisión interna informatizada de documentos.</li>
+                            <li>Normas de seguridad que garantizan la confidencialidad en la transmisión.</li>
+                        </ul>
+                    </article>
+
+                    <article class="course-module">
+                        <h3>MF0971_1. Reproducción y archivo</h3>
+                        <span class="course-module-hours">120 horas</span>
+
+                        <h4>UF0513. Gestión auxiliar de archivo en soporte convencional e informático</h4>
+                        <span class="course-module-hours">60 horas</span>
+                        <ul>
+                            <li>Sistemas operativos habituales.</li>
+                            <li>Archivo y clasificación de documentación administrativa.</li>
+                            <li>Bases de datos.</li>
+                            <li>Inserción de datos en tablas.</li>
+                            <li>Consultas de selección.</li>
+                            <li>Formularios e informes.</li>
+                        </ul>
+
+                        <h4>UF0514. Gestión auxiliar de reproducción en soporte convencional e informático</h4>
+                        <span class="course-module-hours">60 horas</span>
+                        <ul>
+                            <li>Reproducción en equipos de reprografía.</li>
+                            <li>Operaciones de encuadernación funcional de documentos.</li>
+                        </ul>
+                    </article>
+
+                    <article class="course-module">
+                        <h3>MP0278. Módulo de prácticas profesionales no laborales</h3>
+                        <span class="course-module-hours">80 horas</span>
+                        <ul>
+                            <li>Grabación de datos.</li>
+                            <li>Resolución de incidencias elementales y utilización de equipos y aplicaciones.</li>
+                            <li>Transmisión interna de documentos y técnicas de archivo.</li>
+                            <li>Integración y comunicación en el centro de trabajo.</li>
+                        </ul>
+                    </article>
+                </section>
+
+                <section class="course-detail-section">
+                    <h2>Vías de acceso y requisitos</h2>
+                    <p>No hay requisitos de acceso y, por lo tanto, no se exige una titulación mínima para acceder a esta formación.</p>
+                </section>
+
+                <section class="course-detail-section">
+                    <h2>Competencias digitales</h2>
+                    <p>
+                        En los cursos en modalidad de teleformación, el alumnado deberá
+                        demostrar que dispone de las destrezas suficientes para utilizar
+                        la plataforma virtual. Para ello, tendrá que realizar una prueba
+                        de competencias digitales.
+                    </p>
+                </section>
+
+                <section class="course-detail-section">
+                    <h2>Ámbito profesional</h2>
+                    <p>
+                        Este profesional desarrolla su actividad por cuenta ajena, en
+                        cualquier empresa o entidad del sector privado o público,
+                        principalmente en oficinas, despachos o departamentos de administración.
+                    </p>
+                </section>
+
+                <section class="course-detail-section">
+                    <h2>Salidas profesionales</h2>
+                    <p>Ocupaciones o puestos de trabajo relacionados:</p>
+                    <ul>
+                        <li>Operadores/as-grabadores/as de datos en ordenador.</li>
+                        <li>Auxiliar de oficina.</li>
+                        <li>Auxiliar de archivo.</li>
+                        <li>Operador/a documental.</li>
+                        <li>Auxiliar de digitalización.</li>
+                    </ul>
+                </section>
+
+                <section class="course-detail-section">
+                    <h2>¿Cómo puedo inscribirme?</h2>
+                    <p>
+                        La inscripción se realiza online. Para solicitar una plaza,
+                        completa el formulario de contacto y envíanos la siguiente documentación:
+                    </p>
+                    <ul>
+                        <li>
+                            Ficha de inscripción escaneada y firmada.
+                            <a href="https://www.abutarque.com/images/Fichas/Solicitud_participacion_AAFF_Ocupados.docx"
+                               target="_blank" rel="noopener noreferrer">Descargar ficha de inscripción</a>.
+                        </li>
+                        <li>Copia del DNI.</li>
+                    </ul>
+                    <p>Cuando se acerque el inicio de la formación, también se solicitará un justificante de la situación laboral:</p>
+                    <ul>
+                        <li><strong>Personas que trabajan por cuenta ajena:</strong> cabecera de la nómina más reciente y vida laboral actualizada.</li>
+                        <li><strong>Personas desempleadas:</strong> Informe de Periodo Ininterrumpido (I.P.I.).</li>
+                        <li><strong>Personas que trabajan por cuenta propia:</strong> vida laboral actualizada.</li>
+                    </ul>
+                    <p>
+                        Puedes enviar la documentación a través del formulario de contacto
+                        o posteriormente mediante el correo
+                        <a href="mailto:info@abutarque.com">info@abutarque.com</a>.
+                    </p>
+                    <p>Para cualquier duda, puedes contactar con nuestro equipo en el teléfono <strong>601 251 211</strong>.</p>
+                    <p>
+                        Si el número de solicitudes supera el de plazas disponibles,
+                        la asignación se realizará siguiendo las instrucciones de la
+                        convocatoria y el orden de recepción de la documentación acreditativa.
+                    </p>
+                </section>
+
+                <div class="course-detail-cta">
+                    <h2>¡No te quedes sin tu plaza!</h2>
+                    <p>Solicita información sobre el proceso de inscripción.</p>
+                    <a href="../contacto.html" class="course-detail-button">Solicita tu plaza</a>
+                </div>
+            </div>
+
+            <aside class="course-detail-sidebar">
+                <h3>Información del curso</h3>
+                <div class="course-sidebar-item"><span>Duración</span><strong>440 horas</strong></div>
+                <div class="course-sidebar-item"><span>Inicio previsto</span><strong>Por confirmar</strong></div>
+                <div class="course-sidebar-item"><span>Nivel</span><strong>Certificado Profesional · Nivel 1</strong></div>
+                <div class="course-sidebar-item"><span>Modalidad</span><strong>Online · Campus virtual</strong></div>
+                <div class="course-sidebar-item"><span>Dirigido a</span><strong>Personas trabajadoras</strong></div>
+                <div class="course-sidebar-item"><span>Plazas para personas desempleadas</span><strong>Hasta el 30%</strong></div>
+                <div class="course-sidebar-item"><span>Precio</span><strong>Formación subvencionada</strong></div>
+                <div class="course-sidebar-logos">
+                    <h3>Entidad colaboradora</h3>
+                    <img src="../assets/logos/ministerio-educacion.png"
+                         alt="Ministerio de Educación y Formación Profesional">
+                </div>
+                <a href="https://www.abutarque.com/images/Fichas/Solicitud_participacion_AAFF_Ocupados.docx"
+                   target="_blank" rel="noopener noreferrer" class="course-sidebar-download">
+                    <i class="fa-solid fa-file-word"></i>
+                    Descargar ficha de inscripción
+                </a>
+            </aside>
+        </div>
+    </section>
+</main>
+
+
+
+<!-- PIE DE PÁGINA -->
+
+<footer>
+    <div class="container">
+
+        <div class="footer-grid">
+
+            <div>
+                <h3>Centro de Estudios Butarque</h3>
+                <p>Av. del Mediterráneo, 13, Local 3</p>
+                <p>28341 Valdemoro (Madrid)</p>
+                <p>Teléfono: 601 251 211</p>
+                <p>
+                    <a href="../contacto.html">Formulario de contacto</a>
+                </p>
+            </div>
+
+            <div>
+                <h3>Aviso legal</h3>
+                <a href="#">Condiciones de uso</a>
+                <a href="#">Política de privacidad</a>
+                <a href="#">Política de cookies</a>
+                <a href="../quienes-somos.html">Política de calidad</a>
+            </div>
+
+            <div>
+                <h3>Apoyamos la calidad</h3>
+                <p>Gestión de calidad</p>
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+            © 2026 Centro de Estudios Butarque | La Formación que Buscas
+        </div>
+
+    </div>
+</footer>
+
+
+<button id="backToTop" aria-label="Volver arriba">
+    <i class="fas fa-arrow-up"></i>
+</button>
+
+
+<script>
+    // Menú móvil
+    const menuButton = document.getElementById("menuButton");
+    const navLinks = document.getElementById("navLinks");
+
+    if (menuButton && navLinks) {
+        menuButton.addEventListener("click", () => {
+            navLinks.classList.toggle("open");
+        });
+
+        navLinks.querySelectorAll("a").forEach(link => {
+            link.addEventListener("click", () => {
+                navLinks.classList.remove("open");
+            });
+        });
+    }
+
+    // Botón volver arriba
+    const backToTop = document.getElementById("backToTop");
+
+    if (backToTop) {
+        window.addEventListener("scroll", () => {
+            backToTop.classList.toggle("visible", window.scrollY > 300);
+        });
+
+        backToTop.addEventListener("click", () => {
+            window.scrollTo({
+                top: 0,
+                behavior: "smooth"
+            });
+        });
+    }
+</script>
+
+</body>
+</html>

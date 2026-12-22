@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<!--
+  =======================================================================
+  PÁGINA: Contacto (contacto.html)
+  DEPENDE DE: css/estilos.css · js/main.js · logo.png
+  IMAGEN DE FONDO: assets/empresa/contacto.jpg (ver .contact-background)
+
+  ¡IMPORTANTE! EL FORMULARIO TODAVÍA NO ENVÍA NADA
+  Para que los mensajes lleguen a info@abutarque.com hay que conectar el
+  <form> a algo que los reciba (un servicio de formularios, un script PHP
+  del hosting...). Ver el comentario justo encima de <form>.
+
+  - Teléfono y correo visibles: bloque "contact-extra" (al final del main).
+  - Colores: usan las variables de css/estilos.css (var(--red), etc.).
+  =======================================================================
+-->
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Contacta con el Centro de Formación Butarque en Valdemoro (Madrid): teléfono 601 251 211, WhatsApp, correo electrónico y formulario de contacto.">
+<title>Contacto | Centro de Formación Butarque</title>
+<!-- Iconos (Font Awesome) -->
+<link rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+<!-- Estilos comunes de toda la web -->
+<link rel="stylesheet" href="css/estilos.css">
+<!-- Menú, desplegable, "volver arriba" y año del pie -->
+<script src="js/main.js" defer></script>
+
+<style>
+/* ===== ESTILOS PROPIOS DE "CONTACTO" ===== */
+
+.contact-page {
+  padding: 35px 0 50px;
+}
+
+/* Texto de presentación */
+
+.contact-heading {
+  text-align: center;
+  max-width: 850px;
+  margin: 0 auto 30px;
+  padding: 0 20px;
+}
+
+.contact-heading h1 {
+  color: var(--red);
+  font-size: clamp(26px, 4vw, 36px);
+  margin-bottom: 15px;
+}
+
+.contact-heading p {
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+/* Fondo con foto (a todo el ancho) y tarjeta del formulario */
+
+.contact-background {
+  background:
+    linear-gradient(rgba(52, 45, 44, .35), rgba(52, 45, 44, .35)),
+    url("assets/empresa/contacto.jpg") center/cover no-repeat;
+  min-height: 750px;
+  padding: 60px 20px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.contact-form-card {
+  background: rgba(255, 255, 255, .85);
+  width: 100%;
+  max-width: 750px;
+  padding: 35px;
+  border-radius: 16px;
+  box-shadow: 0 12px 35px rgba(0, 0, 0, .15);
+}
+
+.contact-form-heading {
+  text-align: center;
+  margin-bottom: 28px;
+}
+
+.contact-form-heading h2 {
+  color: var(--ink);
+  font-size: 26px;
+  margin-bottom: 8px;
+}
+
+.contact-form-heading p {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+/* Campos */
+
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 17px;
+}
+
+.contact-form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.contact-form-group label {
+  color: #514846;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.contact-form-group input,
+.contact-form-group textarea {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid #e3d8d4;
+  border-radius: 8px;
+  background: var(--white);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 14px;
+  outline: none;
+  transition: .2s ease;
+}
+
+.contact-form-group input:focus,
+.contact-form-group textarea:focus {
+  border-color: var(--rose-dark);
+  box-shadow: 0 0 0 3px rgba(189, 98, 100, .12);
+}
+
+.contact-form-group textarea {
+  min-height: 140px;
+  resize: vertical;
+}
+
+/* Casilla de privacidad */
+
+.contact-privacy {
+  background: var(--cream);
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  padding: 15px;
+}
+
+.contact-privacy h3 {
+  color: var(--red);
+  font-size: 14px;
+  margin-bottom: 9px;
+}
+
+.contact-privacy label {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  color: #625a58;
+  font-size: 13px;
+  line-height: 1.6;
+  cursor: pointer;
+}
+
+.contact-privacy input {
+  margin-top: 4px;
+  accent-color: var(--red);
+  flex-shrink: 0;
+}
+
+/* Botón de envío */
+
+.contact-submit {
+  width: 100%;
+  border: none;
+  border-radius: 9px;
+  padding: 15px 20px;
+  background: var(--rose);
+  color: var(--ink);
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: .25s ease;
+}
+
+.contact-submit:hover {
+  background: var(--peach);
+  transform: translateY(-2px);
+}
+
+/* Teléfono y correo bajo el formulario */
+
+.contact-extra {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 25px;
+  margin-top: 25px;
+  padding: 0 20px;
+}
+
+.contact-extra-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.contact-extra-item i {
+  color: var(--red);
+  font-size: 18px;
+}
+
+.contact-extra-item a {
+  color: var(--red);
+  font-weight: 600;
+}
+
+.contact-extra-item a:hover {
+  text-decoration: underline;
+}
+
+/* Responsive */
+
+@media (max-width: 600px) {
+
+  .contact-page {
+    padding: 25px 0 35px;
+  }
+
+  .contact-background {
+    min-height: 600px;
+    padding: 30px 15px;
+  }
+
+  .contact-form-card {
+    background: rgba(255, 255, 255, .97);
+    padding: 25px 20px;
+  }
+
+  .contact-form-heading h2 {
+    font-size: 22px;
+  }
+
+  .contact-extra {
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- =====================================================================
+     CABECERA COMÚN
+     Es idéntica en las 7 páginas. Si cambias el menú, cámbialo en TODAS
+     (index, quienes-somos, cursos-gratuitos, cursos-desempleados,
+     cursos-trabajadores, cursos-privados y contacto).
+     La página actual lleva aria-current="page" (se pinta en rojo).
+     ===================================================================== -->
+<header>
+    <div class="container navbar">
+
+        <a href="index.html" class="brand">
+            <img src="logo.png" alt="Centro de Formación Butarque">
+        </a>
+
+        <nav class="nav-links" id="navLinks" aria-label="Menú principal">
+
+            <a href="index.html">Inicio</a>
+
+            <a href="quienes-somos.html">Quiénes somos</a>
+
+            <!-- Desplegable: el enlace va a cursos-gratuitos y la flecha abre el submenú -->
+            <div class="nav-dropdown">
+
+                <a href="cursos-gratuitos.html" class="nav-dropdown-toggle">
+                    Cursos gratuitos
+                </a>
+
+                <button class="dropdown-arrow-button"
+                        id="coursesDropdown"
+                        aria-label="Desplegar cursos gratuitos"
+                        aria-expanded="false"
+                        aria-controls="coursesSubmenu">
+                    ▾
+                </button>
+
+                <div class="dropdown-menu" id="coursesSubmenu">
+                    <a href="cursos-desempleados.html">Desempleados</a>
+                    <a href="cursos-trabajadores.html">Trabajadores</a>
+                </div>
+
+            </div>
+
+            <a href="cursos-privados.html">Cursos privados</a>
+
+            <!-- Acceso al campus virtual (se abre en otra pestaña) -->
+            <a href="https://campusempleabilidad.com/centroestudiosbutarque/"
+               class="campus-link"
+               target="_blank"
+               rel="noopener noreferrer">
+                Ir al Campus
+            </a>
+
+            <a href="contacto.html" aria-current="page">Contacto</a>
+
+        </nav>
+
+        <div class="nav-actions">
+
+            <!-- PENDIENTE: sustituir por los perfiles reales del centro
+                 (ahora apuntan a la portada de cada red social) -->
+            <div class="social-links">
+
+                <a href="https://www.instagram.com/"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   aria-label="Instagram">
+                    <i class="fa-brands fa-instagram"></i>
+                </a>
+
+                <a href="https://www.facebook.com/"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   aria-label="Facebook">
+                    <i class="fa-brands fa-facebook-f"></i>
+                </a>
+
+                <a href="https://x.com/"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   aria-label="X">
+                    <i class="fa-brands fa-x-twitter"></i>
+                </a>
+
+            </div>
+
+            <a class="whatsapp-link"
+               href="https://wa.me/34601251211"
+               target="_blank"
+               rel="noopener noreferrer"
+               aria-label="Escribir por WhatsApp">
+                <i class="fa-brands fa-whatsapp"></i>
+            </a>
+
+            <a class="phone-link" href="tel:+34601251211">
+                ☎ 601 251 211
+            </a>
+
+            <button class="menu-button"
+                    id="menuButton"
+                    aria-label="Abrir menú"
+                    aria-expanded="false"
+                    aria-controls="navLinks">
+                ☰
+            </button>
+
+        </div>
+
+    </div>
+</header>
+
+<main>
+
+  <section class="contact-page">
+
+    <!-- ====================== PRESENTACIÓN ====================== -->
+
+    <div class="contact-heading">
+
+      <h1>Contacto</h1>
+
+      <p>
+        Para solicitar información, rellene el formulario.
+        Si lo prefiere, también puede ponerse en contacto con
+        nosotros a través del teléfono
+        <strong>601 251 211</strong>. Responderemos a la mayor
+        brevedad posible. Muchas gracias.
+      </p>
+
+    </div>
+
+    <!-- ====================== FORMULARIO ====================== -->
+
+    <div class="contact-background">
+
+      <div class="contact-form-card">
+
+        <div class="contact-form-heading">
+          <h2>Formulario de contacto</h2>
+          <p>Envíe un correo electrónico</p>
+        </div>
+
+        <!-- PENDIENTE (IMPORTANTE): este formulario NO está conectado a nada.
+             Al pulsar "Enviar" no llega ningún mensaje a info@abutarque.com.
+             Hay que añadir al <form> un atributo  action="..."  con la
+             dirección del servicio o script que reciba los datos
+             (por ejemplo el de un servicio de formularios o un PHP del
+             hosting) y mantener method="post".
+             Sin "method", los datos viajarían en la URL; por eso se deja "post". -->
+        <form class="contact-form" method="post">
+
+          <div class="contact-form-group">
+            <label for="contactName">Nombre *</label>
+            <input type="text" id="contactName" name="nombre"
+                   placeholder="Escriba su nombre" autocomplete="name" required>
+          </div>
+
+          <div class="contact-form-group">
+            <label for="contactEmail">Correo electrónico *</label>
+            <input type="email" id="contactEmail" name="email"
+                   placeholder="ejemplo@correo.com" autocomplete="email" required>
+          </div>
+
+          <div class="contact-form-group">
+            <label for="contactSubject">Asunto *</label>
+            <input type="text" id="contactSubject" name="asunto"
+                   placeholder="Motivo de su consulta" required>
+          </div>
+
+          <div class="contact-form-group">
+            <label for="contactMessage">Mensaje *</label>
+            <textarea id="contactMessage" name="mensaje"
+                      placeholder="Escriba aquí su mensaje..." required></textarea>
+          </div>
+
+          <!-- Aviso de privacidad (PENDIENTE: enlazar la política de
+               privacidad cuando exista esa página) -->
+          <div class="contact-privacy">
+
+            <h3>Nota de privacidad</h3>
+
+            <label for="privacyAccepted">
+              <input type="checkbox" id="privacyAccepted" name="privacidad" required>
+              <span>
+                Al enviar este formulario, usted acepta
+                la política de privacidad de este sitio
+                web y el almacenamiento de la información
+                enviada.
+              </span>
+            </label>
+
+          </div>
+
+          <button type="submit" class="contact-submit">
+            <i class="fas fa-paper-plane"></i>
+            Enviar mensaje
+          </button>
+
+        </form>
+
+      </div>
+
+    </div>
+
+    <!-- ====================== CONTACTO ALTERNATIVO ====================== -->
+
+    <div class="contact-extra">
+
+      <div class="contact-extra-item">
+        <i class="fas fa-phone"></i>
+        <span>Teléfono: <a href="tel:+34601251211">601 251 211</a></span>
+      </div>
+
+      <div class="contact-extra-item">
+        <i class="fas fa-envelope"></i>
+        <span>Correo: <a href="mailto:info@abutarque.com">info@abutarque.com</a></span>
+      </div>
+
+    </div>
+
+  </section>
+
+</main>
+
+<!-- =====================================================================
+     PIE COMÚN
+     Idéntico en las 7 páginas: si lo cambias, cámbialo en todas.
+     ===================================================================== -->
+<footer>
+  <div class="container">
+
+    <div class="footer-grid">
+
+      <div>
+        <h3>Centro de Estudios Butarque</h3>
+        <p>Av. del Mediterráneo, 13, Local 3</p>
+        <p>28341 Valdemoro (Madrid)</p>
+        <p>Teléfono: <a href="tel:+34601251211">601 251 211</a></p>
+        <p>Formación y asesoramiento.</p>
+      </div>
+
+      <div>
+        <h3>Información</h3>
+        <ul>
+          <li><a href="index.html">Inicio</a></li>
+          <li><a href="quienes-somos.html">Quiénes somos</a></li>
+          <li><a href="cursos-gratuitos.html">Cursos gratuitos</a></li>
+          <li><a href="cursos-privados.html">Cursos privados</a></li>
+          <li><a href="contacto.html">Contacto</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Información legal</h3>
+        <ul>
+          <!-- PENDIENTE: los tres "#" siguientes no llevan a ningún sitio
+               hasta que existan las páginas legales -->
+          <li><a href="#">Aviso legal</a></li>
+          <li><a href="#">Política de privacidad</a></li>
+          <li><a href="#">Política de cookies</a></li>
+          <li><a href="quienes-somos.html#politica-calidad">Política de calidad</a></li>
+        </ul>
+      </div>
+
+    </div>
+
+    <div class="footer-bottom">
+      © <span data-year>2026</span> Centro de Estudios Butarque.
+      Todos los derechos reservados.
+    </div>
+
+  </div>
+</footer>
+
+<!-- Botón "volver arriba" (lo controla js/main.js) -->
+<button id="backToTop" aria-label="Volver arriba" title="Volver arriba">↑</button>
+
+</body>
+</html>

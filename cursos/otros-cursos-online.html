@@ -1,0 +1,1758 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Otros cursos ON LINE - Butarque</title>
+
+    <link rel="stylesheet" href="../css/estilos.css">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <style>
+        /* =====================================
+           FICHA DE OTROS CURSOS ONLINE
+        ===================================== */
+
+        .course-detail {
+            padding: 45px 0 0;
+        }
+
+        .course-detail-container {
+            max-width: 1150px;
+            margin: auto;
+            padding: 0 20px;
+        }
+
+        /* CABECERA */
+
+        .course-detail-hero {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .course-detail-image {
+            width: 100%;
+            height: 260px;
+            object-fit: cover;
+            border-radius: 18px;
+            display: block;
+            margin-bottom: 25px;
+        }
+
+        .course-detail-label {
+            display: inline-block;
+            background: #ffe4dc;
+            color: #a91619;
+            padding: 8px 17px;
+            border-radius: 30px;
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+
+        .course-detail-hero h1 {
+            color: #342d2c;
+            font-size: clamp(25px, 4vw, 36px);
+            line-height: 1.2;
+            margin: 0 auto 15px;
+            max-width: 900px;
+        }
+
+        .course-detail-subtitle {
+            color: #716664;
+            font-size: 15px;
+            line-height: 1.7;
+            max-width: 750px;
+            margin: auto;
+        }
+
+        .course-detail-subtitle strong {
+            color: #a91619;
+        }
+
+        /* DISTRIBUCIÓN */
+
+        .course-detail-layout {
+            display: grid;
+            grid-template-columns: minmax(0, 1.8fr) minmax(260px, .85fr);
+            gap: 35px;
+            align-items: start;
+            margin-bottom: 45px;
+        }
+
+        .course-detail-content {
+            min-width: 0;
+        }
+
+        .course-detail-section {
+            margin: 0 0 30px;
+        }
+
+        .course-detail-section h2 {
+            color: #315d83;
+            font-size: 22px;
+            margin: 0 0 13px;
+            padding-bottom: 9px;
+            border-bottom: 2px solid #e8eff4;
+        }
+
+        .course-detail-section p {
+            color: #514846;
+            font-size: 15px;
+            line-height: 1.7;
+            margin: 0 0 12px;
+        }
+
+        .course-detail-section ul {
+            padding-left: 22px;
+            margin: 10px 0 0;
+        }
+
+        .course-detail-section li {
+            color: #514846;
+            font-size: 14px;
+            line-height: 1.65;
+            margin-bottom: 6px;
+        }
+
+        /* OBJETIVOS */
+
+        .course-objectives {
+            background: #fffaf8;
+            border: 1px solid #f0dfd9;
+            border-radius: 14px;
+            padding: 22px;
+        }
+
+        /* CATÁLOGO */
+
+        .course-catalog-intro {
+            margin-bottom: 20px;
+        }
+
+        .course-catalog-intro strong {
+            color: #a91619;
+        }
+
+        .course-search {
+            position: relative;
+            margin: 20px 0 28px;
+        }
+
+        .course-search input {
+            width: 100%;
+            padding: 14px 45px 14px 16px;
+            border: 1px solid #dedede;
+            border-radius: 10px;
+            font-size: 14px;
+            outline: none;
+            box-sizing: border-box;
+            background: white;
+        }
+
+        .course-search input:focus {
+            border-color: #bd6264;
+            box-shadow: 0 0 0 3px rgba(189, 98, 100, .12);
+        }
+
+        .course-search i {
+            position: absolute;
+            right: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #a91619;
+        }
+
+        .course-category {
+            margin-bottom: 30px;
+        }
+
+        .course-category h3 {
+            color: #a91619;
+            font-size: 17px;
+            margin: 0 0 15px;
+            padding-bottom: 9px;
+            border-bottom: 1px solid #f0dfd9;
+        }
+
+        .course-category h3 i {
+            margin-right: 8px;
+            color: #bd6264;
+        }
+
+        .course-list {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 12px;
+        }
+
+        .course-card {
+            background: #fffaf8;
+            border: 1px solid #f0dfd9;
+            border-radius: 11px;
+            padding: 15px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: .2s ease;
+            min-width: 0;
+        }
+
+        .course-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 17px rgba(0,0,0,.07);
+            border-color: #e8b6a9;
+        }
+
+        .course-card-code {
+            color: #a91619;
+            font-size: 11px;
+            font-weight: 700;
+            margin-bottom: 7px;
+            letter-spacing: .3px;
+        }
+
+        .course-card h4 {
+            color: #342d2c;
+            font-size: 14px;
+            line-height: 1.45;
+            margin: 0 0 12px;
+        }
+
+        .course-card-hours {
+            display: inline-block;
+            background: #ffe4dc;
+            color: #8f292b;
+            border-radius: 20px;
+            padding: 5px 10px;
+            font-size: 11px;
+            font-weight: 700;
+            align-self: flex-start;
+            margin-bottom: 13px;
+        }
+
+        .course-card-link {
+            color: #315d83;
+            text-decoration: none;
+            font-size: 12px;
+            font-weight: 700;
+            margin-top: auto;
+        }
+
+        .course-card-link:hover {
+            color: #a91619;
+            text-decoration: underline;
+        }
+
+        .course-card-link i {
+            margin-right: 5px;
+        }
+
+        .course-no-results {
+            display: none;
+            text-align: center;
+            padding: 25px;
+            background: #f5f5f5;
+            border-radius: 10px;
+            color: #716664;
+            font-size: 14px;
+        }
+
+        /* PANEL LATERAL */
+
+        .course-detail-sidebar {
+            background: #f5f5f5;
+            border-radius: 18px;
+            padding: 25px;
+            position: static;
+            max-height: none;
+            overflow: visible;
+            align-self: start;
+        }
+
+        .course-sidebar-summary {
+            text-align: center;
+            padding-bottom: 22px;
+            border-bottom: 1px solid #dedede;
+        }
+
+        .course-sidebar-summary h2 {
+            color: #a91619;
+            font-size: 19px;
+            margin: 0 0 12px;
+        }
+
+        .course-sidebar-summary p {
+            color: #625a58;
+            font-size: 14px;
+            line-height: 1.6;
+            margin: 0;
+        }
+
+        .course-sidebar-data {
+            padding: 20px 0;
+            text-align: center;
+        }
+
+        .course-sidebar-item {
+            padding: 13px 0;
+            border-bottom: 1px solid #dedede;
+        }
+
+        .course-sidebar-item:last-child {
+            border-bottom: none;
+        }
+
+        .course-sidebar-item i {
+            display: block;
+            color: #bd6264;
+            font-size: 21px;
+            margin-bottom: 7px;
+        }
+
+        .course-sidebar-item span {
+            display: block;
+            color: #716664;
+            font-size: 12px;
+            margin-bottom: 4px;
+        }
+
+        .course-sidebar-item strong {
+            color: #342d2c;
+            font-size: 15px;
+        }
+
+        /* LOGOTIPOS */
+
+        .course-sidebar-logos {
+            border-top: 1px solid #dedede;
+            padding-top: 20px;
+            text-align: center;
+        }
+
+        .course-sidebar-logos h3 {
+            color: #716664;
+            font-size: 13px;
+            margin: 0 0 15px;
+        }
+
+        .course-sidebar-logos img {
+            max-width: 100%;
+            max-height: 85px;
+            object-fit: contain;
+            margin: 8px auto;
+            display: block;
+        }
+
+        /* INSCRIPCIÓN */
+
+        .course-inscription-box {
+            background: #fff5f1;
+            border: 1px solid #f0dfd9;
+            border-radius: 14px;
+            padding: 20px;
+            margin-top: 15px;
+        }
+
+        .course-inscription-box h3 {
+            color: #a91619;
+            font-size: 16px;
+            margin: 0 0 10px;
+        }
+
+        .course-inscription-box p {
+            margin-bottom: 8px;
+        }
+
+        .course-contact-links a {
+            color: #a91619;
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        .course-contact-links a:hover {
+            text-decoration: underline;
+        }
+
+        .course-download-link {
+            display: inline-block;
+            color: #a91619;
+            font-weight: 700;
+            text-decoration: none;
+            margin: 7px 0;
+        }
+
+        .course-download-link:hover {
+            text-decoration: underline;
+        }
+
+        /* FUNDAE */
+
+        .fundae-box {
+            background: #f5f5f5;
+            border-radius: 14px;
+            padding: 22px;
+            margin-top: 20px;
+        }
+
+        .fundae-box h3 {
+            color: #315d83;
+            font-size: 18px;
+            margin: 0 0 12px;
+        }
+
+        .fundae-box p {
+            color: #514846;
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        .fundae-box ul {
+            padding-left: 20px;
+        }
+
+        .fundae-box li {
+            color: #514846;
+            font-size: 13px;
+            line-height: 1.6;
+            margin-bottom: 7px;
+        }
+
+        .fundae-highlight {
+            background: #ffe4dc;
+            color: #8f292b;
+            padding: 15px;
+            border-radius: 10px;
+            font-size: 13px;
+            font-weight: 700;
+            line-height: 1.6;
+            margin-top: 15px;
+        }
+
+        /* BOTÓN */
+
+        .course-detail-cta {
+            margin: 10px 0 45px;
+            text-align: center;
+        }
+
+        .course-detail-cta a {
+            display: block;
+            width: 100%;
+            max-width: 600px;
+            margin: auto;
+            background: #ffa09f;
+            color: #342d2c;
+            padding: 18px 25px;
+            border-radius: 12px;
+            text-decoration: none;
+            font-size: 17px;
+            font-weight: 700;
+            transition: .25s ease;
+            box-sizing: border-box;
+        }
+
+        .course-detail-cta a:hover {
+            background: #ffd0b6;
+            transform: translateY(-2px);
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 900px) {
+            .course-detail-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .course-detail-sidebar {
+                position: static;
+            }
+        }
+
+        @media (max-width: 560px) {
+            .course-detail {
+                padding-top: 25px;
+            }
+
+            .course-detail-image {
+                height: 190px;
+            }
+
+            .course-detail-section h2 {
+                font-size: 20px;
+            }
+
+            .course-list {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- CABECERA -->
+
+<header>
+    <div class="container navbar">
+
+        <a href="../index.html" class="brand">
+            <img src="../Logo.png" alt="Centro de Formación Butarque">
+        </a>
+
+        <nav class="nav-links" id="navLinks">
+
+            <a href="../index.html">Inicio</a>
+
+            <a href="../quienes-somos.html">Quiénes somos</a>
+
+            <div class="nav-dropdown">
+
+                <a href="../cursos-gratuitos.html"
+                   class="nav-dropdown-toggle">
+                    Cursos gratuitos
+                </a>
+
+                <button class="dropdown-arrow-button"
+                        id="coursesDropdown"
+                        aria-label="Desplegar cursos gratuitos"
+                        aria-expanded="false"
+                        aria-controls="coursesSubmenu">
+                    ▾
+                </button>
+
+                <div class="dropdown-menu" id="coursesSubmenu">
+
+                    <a href="../cursos-desempleados.html">
+                        Desempleados
+                    </a>
+
+                    <a href="../cursos-trabajadores.html">
+                        Trabajadores
+                    </a>
+
+                </div>
+
+            </div>
+
+            <a href="../cursos-privados.html">Cursos privados</a>
+
+            <a href="https://campusempleabilidad.com/centroestudiosbutarque/"
+               class="campus-link"
+               target="_blank"
+               rel="noopener noreferrer">
+                Ir al Campus
+            </a>
+
+            <a href="../contacto.html">Contacto</a>
+
+        </nav>
+
+        <div class="nav-actions">
+
+            <div class="social-links">
+
+                <a href="https://www.instagram.com/"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   aria-label="Instagram">
+                    <i class="fa-brands fa-instagram"></i>
+                </a>
+
+                <a href="https://www.facebook.com/"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   aria-label="Facebook">
+                    <i class="fa-brands fa-facebook-f"></i>
+                </a>
+
+                <a href="https://x.com/"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   aria-label="X">
+                    <i class="fa-brands fa-x-twitter"></i>
+                </a>
+
+            </div>
+
+            <a class="whatsapp-link"
+               href="https://wa.me/34601251211"
+               target="_blank"
+               rel="noopener noreferrer"
+               aria-label="Escribir por WhatsApp">
+
+                <i class="fa-brands fa-whatsapp"></i>
+
+            </a>
+
+            <a class="phone-link" href="tel:+34601251211">
+                ☎ 601 251 211
+            </a>
+
+            <button class="menu-button"
+                    id="menuButton"
+                    aria-label="Abrir menú"
+                    aria-expanded="false">
+                ☰
+            </button>
+
+        </div>
+
+    </div>
+</header>
+
+
+<main>
+
+    <section class="course-detail">
+
+        <div class="course-detail-container">
+
+            <!-- PRESENTACIÓN -->
+
+            <div class="course-detail-hero">
+
+                <img
+                    src="../assets/cursos/otros-cursos.jpg"
+                    alt="Formación online y aprendizaje de competencias profesionales"
+                    class="course-detail-image"
+                >
+
+                <span class="course-detail-label">
+                    CURSOS PRIVADOS · MODALIDAD ONLINE
+                </span>
+
+                <h1>
+                    Otros cursos ON LINE
+                </h1>
+
+                <p class="course-detail-subtitle">
+                    Completa tu formación y mejora tus competencias
+                    y habilidades profesionales con nuestros cursos.
+
+                    <br>
+
+                    Formación flexible y accesible, impartida mediante
+                    <strong>teleformación y campus virtual.</strong>
+                </p>
+
+            </div>
+
+
+            <!-- CONTENIDO Y PANEL LATERAL -->
+
+            <div class="course-detail-layout">
+
+                <!-- COLUMNA IZQUIERDA -->
+
+                <div class="course-detail-content">
+
+                    <!-- OBJETIVOS -->
+
+                    <section class="course-detail-section">
+
+                        <h2>Objetivos</h2>
+
+                        <div class="course-objectives">
+
+                            <p>
+                                Todos nuestros cursos están enfocados a facilitar
+                                el aprendizaje permanente de todos los ciudadanos
+                                mediante una formación abierta, flexible y accesible.
+                            </p>
+
+                            <p>
+                                Desde Centro de Estudios BUTARQUE apostamos por
+                                este tipo de formación, ya que la flexibilidad de
+                                horarios, el ahorro de tiempo en desplazamientos
+                                y la comodidad de poder realizar los cursos desde
+                                casa son algunos de los principales motivos para
+                                el auge de esta modalidad formativa.
+                            </p>
+
+                            <p>
+                                Todos nuestros cursos están guiados por un tutor
+                                que te acompaña y ayuda a lo largo de todo el
+                                proceso de aprendizaje.
+                            </p>
+
+                        </div>
+
+                    </section>
+
+
+                    <!-- CATÁLOGO -->
+
+                    <section class="course-detail-section">
+
+                        <h2>Otros cursos disponibles</h2>
+
+                        <p class="course-catalog-intro">
+                            Disponemos de una amplia variedad de cursos
+                            relacionados con la administración, contabilidad,
+                            marketing, informática y formación.
+
+                            <br>
+
+                            Consulta los programas formativos de cada curso
+                            para conocer sus contenidos.
+                            <strong>Selecciona el que más te interese.</strong>
+                        </p>
+
+                        <!-- BUSCADOR -->
+
+                        <div class="course-search">
+
+                            <input
+                                type="search"
+                                id="courseSearch"
+                                placeholder="Buscar un curso por nombre o código..."
+                                aria-label="Buscar cursos"
+                            >
+
+                            <i class="fas fa-search"></i>
+
+                        </div>
+
+
+                        <!-- CATEGORÍA 1 -->
+
+                        <div class="course-category">
+
+                            <h3>
+                                <i class="fas fa-calculator"></i>
+                                Administración, contabilidad y gestión empresarial
+                            </h3>
+
+                            <div class="course-list">
+
+                                <article class="course-card">
+                                    <div>
+                                        <div class="course-card-code">ADGG022PO</div>
+                                        <h4>Factura digital</h4>
+                                        <span class="course-card-hours">30 horas</span>
+                                    </div>
+                                    <a class="course-card-link"
+                                       href="http://www.madrid.org/sfoc_web/2016/ADGG022PO.pdf"
+                                       target="_blank" rel="noopener noreferrer">
+                                        <i class="fas fa-file-pdf"></i>
+                                        Descargar programa
+                                    </a>
+                                </article>
+
+                                <article class="course-card">
+                                    <div>
+                                        <div class="course-card-code">COMT035PO</div>
+                                        <h4>Facturación electrónica</h4>
+                                        <span class="course-card-hours">80 horas</span>
+                                    </div>
+                                    <a class="course-card-link"
+                                       href="http://www.madrid.org/sfoc_web/2016/COMT035PO.pdf"
+                                       target="_blank" rel="noopener noreferrer">
+                                        <i class="fas fa-file-pdf"></i>
+                                        Descargar programa
+                                    </a>
+                                </article>
+
+                                <article class="course-card">
+                                    <div>
+                                        <div class="course-card-code">ADGN049PO</div>
+                                        <h4>Fiscalidad en la PYME</h4>
+                                        <span class="course-card-hours">40 horas</span>
+                                    </div>
+                                    <a class="course-card-link"
+                                       href="http://www.madrid.org/sfoc_web/2016/ADGN049PO.pdf"
+                                       target="_blank" rel="noopener noreferrer">
+                                        <i class="fas fa-file-pdf"></i>
+                                        Descargar programa
+                                    </a>
+                                </article>
+
+                                <article class="course-card">
+                                    <div>
+                                        <div class="course-card-code">ADGD113PO</div>
+                                        <h4>Gestión contable de una empresa: ContaPlus</h4>
+                                        <span class="course-card-hours">50 horas</span>
+                                    </div>
+                                    <a class="course-card-link"
+                                       href="http://www.madrid.org/sfoc_web/2020/adgd113po.pdf"
+                                       target="_blank" rel="noopener noreferrer">
+                                        <i class="fas fa-file-pdf"></i>
+                                        Descargar programa
+                                    </a>
+                                </article>
+
+                                <article class="course-card">
+                                    <div>
+                                        <div class="course-card-code">ADGN054PO</div>
+                                        <h4>Gestión de costes</h4>
+                                        <span class="course-card-hours">40 horas</span>
+                                    </div>
+                                    <a class="course-card-link"
+                                       href="http://www.madrid.org/sfoc_web/2016/ADGN054PO.pdf"
+                                       target="_blank" rel="noopener noreferrer">
+                                        <i class="fas fa-file-pdf"></i>
+                                        Descargar programa
+                                    </a>
+                                </article>
+
+                                <article class="course-card">
+                                    <div>
+                                        <div class="course-card-code">ADGD129PO</div>
+                                        <h4>Gestión de recursos humanos</h4>
+                                        <span class="course-card-hours">50 horas</span>
+                                    </div>
+                                    <a class="course-card-link"
+                                       href="http://www.madrid.org/sfoc_web/2018/ADGD129PO.pdf"
+                                       target="_blank" rel="noopener noreferrer">
+                                        <i class="fas fa-file-pdf"></i>
+                                        Descargar programa
+                                    </a>
+                                </article>
+
+                                <article class="course-card">
+                                    <div>
+                                        <div class="course-card-code">ADGN064PO</div>
+                                        <h4>Gestión fiscal - IRPF</h4>
+                                        <span class="course-card-hours">50 horas</span>
+                                    </div>
+                                    <a class="course-card-link"
+                                       href="http://www.madrid.org/sfoc_web/2016/ADGN064PO.pdf"
+                                       target="_blank" rel="noopener noreferrer">
+                                        <i class="fas fa-file-pdf"></i>
+                                        Descargar programa
+                                    </a>
+                                </article>
+
+                                <article class="course-card">
+                                    <div>
+                                        <div class="course-card-code">ADGN065PO</div>
+                                        <h4>Gestión fiscal. Introducción</h4>
+                                        <span class="course-card-hours">40 horas</span>
+                                    </div>
+                                    <a class="course-card-link"
+                                       href="https://www.fundae.es/docs/default-source/convocatorias-de-subvenciones/especialidades-formativas---ceuta-melilla/ADGN065PO"
+                                       target="_blank" rel="noopener noreferrer">
+                                        <i class="fas fa-file-pdf"></i>
+                                        Descargar programa
+                                    </a>
+                                </article>
+
+                                <article class="course-card">
+                                    <div>
+                                        <div class="course-card-code">ADGD037PO</div>
+                                        <h4>Contabilidad</h4>
+                                        <span class="course-card-hours">50 horas</span>
+                                    </div>
+                                    <a class="course-card-link"
+                                       href="https://www.fundae.es/docs/default-source/convocatorias-de-subvenciones/especialidades-formativas---ceuta-melilla/ADGD037PO"
+                                       target="_blank" rel="noopener noreferrer">
+                                        <i class="fas fa-file-pdf"></i>
+                                        Descargar programa
+                                    </a>
+                                </article>
+
+                                <article class="course-card">
+                                    <div>
+                                        <div class="course-card-code">ADGD043PO</div>
+                                        <h4>Contabilidad, administración y gestión</h4>
+                                        <span class="course-card-hours">90 horas</span>
+                                    </div>
+                                    <a class="course-card-link"
+                                       href="https://www.fundae.es/docs/default-source/convocatorias-de-subvenciones/especialidades-formativas/ADGD043PO.pdf"
+                                       target="_blank" rel="noopener noreferrer">
+                                        <i class="fas fa-file-pdf"></i>
+                                        Descargar programa
+                                    </a>
+                                </article>
+
+                                <article class="course-card">
+                                    <div>
+                                        <div class="course-card-code">ADGN025PO</div>
+                                        <h4>Contabilidad: cuenta de pérdidas y ganancias, análisis de inversiones y financiación</h4>
+                                        <span class="course-card-hours">60 horas</span>
+                                    </div>
+                                    <a class="course-card-link"
+                                       href="https://www.fundae.es/docs/default-source/convocatorias-de-subvenciones/especialidades-formativas/ADGN025PO.pdf"
+                                       target="_blank" rel="noopener noreferrer">
+                                        <i class="fas fa-file-pdf"></i>
+                                        Descargar programa
+                                    </a>
+                                </article>
+
+                                <article class="course-card">
+                                    <div>
+                                        <div class="course-card-code">ADGD056PO</div>
+                                        <h4>Creación de empresas on-line</h4>
+                                        <span class="course-card-hours">60 horas</span>
+                                    </div>
+                                    <a class="course-card-link"
+                                       href="https://www.fundae.es/docs/default-source/convocatorias-de-subvenciones/especialidades-formativas---ceuta-melilla/ADGD056PO"
+                                       target="_blank" rel="noopener noreferrer">
+                                        <i class="fas fa-file-pdf"></i>
+                                        Descargar programa
+                                    </a>
+                                </article>
+
+                                <article class="course-card">
+                                    <div>
+                                        <div class="course-card-code">ADGG050PO</div>
+                                        <h4>NóminaPlus</h4>
+                                        <span class="course-card-hours">25 horas</span>
+                                    </div>
+                                    <a class="course-card-link"
+                                       href="https://www.fundae.es/docs/default-source/convocatorias-de-subvenciones/especialidades-formativas---ceuta-melilla/ADGG050PO"
+                                       target="_blank" rel="noopener noreferrer">
+                                        <i class="fas fa-file-pdf"></i>
+                                        Descargar programa
+                                    </a>
+                                </article>
+
+                                <article class="course-card">
+                                    <div>
+                                        <div class="course-card-code">ADGD188PO</div>
+                                        <h4>Nóminas</h4>
+                                        <span class="course-card-hours">50 horas</span>
+                                    </div>
+                                    <a class="course-card-link"
+                                       href="https://www.fundae.es/docs/default-source/convocatorias-de-subvenciones/especialidades-formativas---ceuta-melilla/ADGD188PO"
+                                       target="_blank" rel="noopener noreferrer">
+                                        <i class="fas fa-file-pdf"></i>
+                                        Descargar programa
+                                    </a>
+                                </article>
+
+                                <article class="course-card">
+                                    <div>
+                                        <div class="course-card-code">ADGD240PO</div>
+                                        <h4>Salario y contratación</h4>
+                                        <span class="course-card-hours">100 horas</span>
+                                    </div>
+                                    <a class="course-card-link"
+                                       href="http://www.madrid.org/sfoc_web/2018/ADGD240PO.pdf"
+                                       target="_blank" rel="noopener noreferrer">
+                                        <i class="fas fa-file-pdf"></i>
+                                        Descargar programa
+                                    </a>
+                                </article>
+
+                                <article class="course-card">
+                                    <div>
+                                        <div class="course-card-code">ADGD266PO</div>
+                                        <h4>Trámites on-line con la Seguridad Social</h4>
+                                        <span class="course-card-hours">35 horas</span>
+                                    </div>
+                                    <a class="course-card-link"
+                                       href="https://www.fundae.es/docs/default-source/convocatorias-de-subvenciones/especialidades-formativas---ceuta-melilla/ADGD266PO"
+                                       target="_blank" rel="noopener noreferrer">
+                                        <i class="fas fa-file-pdf"></i>
+                                        Descargar programa
+                                    </a>
+                                </article>
+
+                            </div>
+                        </div>
+
+
+                        <!-- CATEGORÍA 2 -->
+
+                        <div class="course-category">
+
+                            <h3>
+                                <i class="fas fa-boxes-stacked"></i>
+                                Logística y gestión de almacenes
+                            </h3>
+
+                            <div class="course-list">
+
+                                <article class="course-card">
+                                    <div>
+                                        <div class="course-card-code">COML008PO</div>
+                                        <h4>Gestión básica del almacén</h4>
+                                        <span class="course-card-hours">20 horas</span>
+                                    </div>
+                                    <a class="course-card-link"
+                                       href="http://www.madrid.org/sfoc_web/2018/COML008PO.pdf"
+                                       target="_blank" rel="noopener noreferrer">
+                                        <i class="fas fa-file-pdf"></i>
+                                        Descargar programa
+                                    </a>
+                                </article>
+
+                                <article class="course-card">
+                                    <div>
+                                        <div class="course-card-code">COML019PO</div>
+                                        <h4>Organización de almacenes</h4>
+                                        <span class="course-card-hours">30 horas</span>
+                                    </div>
+                                    <a class="course-card-link"
+                                       href="http://www.madrid.org/sfoc_web/2016/COML019PO.pdf"
+                                       target="_blank" rel="noopener noreferrer">
+                                        <i class="fas fa-file-pdf"></i>
+                                        Descargar programa
+                                    </a>
+                                </article>
+
+                                <article class="course-card">
+                                    <div>
+                                        <div class="course-card-code">COML005PO</div>
+                                        <h4>Acompañamiento en transporte escolar</h4>
+                                        <span class="course-card-hours">30 horas</span>
+                                    </div>
+                                    <a class="course-card-link"
+                                       href="https://www.fundae.es/docs/default-source/convocatorias-de-subvenciones/especialidades-formativas/COML005PO.pdf"
+                                       target="_blank" rel="noopener noreferrer">
+                                        <i class="fas fa-file-pdf"></i>
+                                        Descargar programa
+                                    </a>
+                                </article>
+
+                            </div>
+                        </div>
+
+
+                        <!-- CATEGORÍA 3 -->
+
+                        <div class="course-category">
+
+                            <h3>
+                                <i class="fas fa-laptop-code"></i>
+                                Marketing, informática y comercio digital
+                            </h3>
+
+                            <div class="course-list">
+
+                                <article class="course-card">
+                                    <div>
+                                        <div class="course-card-code">ADGD211PO</div>
+                                        <h4>Posicionamiento en buscadores</h4>
+                                        <span class="course-card-hours">50 horas</span>
+                                    </div>
+                                    <a class="course-card-link"
+                                       href="http://www.madrid.org/sfoc_web/2016/ADGD211PO.pdf"
+                                       target="_blank" rel="noopener noreferrer">
+                                        <i class="fas fa-file-pdf"></i>
+                                        Descargar programa
+                                    </a>
+                                </article>
+
+                                <article class="course-card">
+                                    <div>
+                                        <div class="course-card-code">COMM092PO</div>
+                                        <h4>Redes sociales y marketing 2.0</h4>
+                                        <span class="course-card-hours">60 horas</span>
+                                    </div>
+                                    <a class="course-card-link"
+                                       href="http://www.madrid.org/sfoc_web/2016/COMM092PO.pdf"
+                                       target="_blank" rel="noopener noreferrer">
+                                        <i class="fas fa-file-pdf"></i>
+                                        Descargar programa
+                                    </a>
+                                </article>
+
+                                <article class="course-card">
+                                    <div>
+                                        <div class="course-card-code">ADGD055PO</div>
+                                        <h4>Crea tu tienda on-line con PrestaShop</h4>
+                                        <span class="course-card-hours">20 horas</span>
+                                    </div>
+                                    <a class="course-card-link"
+                                       href="https://www.fundae.es/docs/default-source/convocatorias-de-subvenciones/especialidades-formativas/ADGD055PO.pdf"
+                                       target="_blank" rel="noopener noreferrer">
+                                        <i class="fas fa-file-pdf"></i>
+                                        Descargar programa
+                                    </a>
+                                </article>
+
+                                <article class="course-card">
+                                    <div>
+                                        <div class="course-card-code">COMM001PO</div>
+                                        <h4>Analítica web para medir resultados de marketing</h4>
+                                        <span class="course-card-hours">30 horas</span>
+                                    </div>
+                                    <a class="course-card-link"
+                                       href="http://www.madrid.org/sfoc_web/2016/COMM001PO.pdf"
+                                       target="_blank" rel="noopener noreferrer">
+                                        <i class="fas fa-file-pdf"></i>
+                                        Descargar programa
+                                    </a>
+                                </article>
+
+                                <article class="course-card">
+                                    <div>
+                                        <div class="course-card-code">ADGG010PO</div>
+                                        <h4>Comercio electrónico</h4>
+                                        <span class="course-card-hours">40 horas</span>
+                                    </div>
+                                    <a class="course-card-link"
+                                       href="http://www.madrid.org/sfoc_web/2016/ADGG010PO.pdf"
+                                       target="_blank" rel="noopener noreferrer">
+                                        <i class="fas fa-file-pdf"></i>
+                                        Descargar programa
+                                    </a>
+                                </article>
+
+                                <article class="course-card">
+                                    <div>
+                                        <div class="course-card-code">IFCT136PO</div>
+                                        <h4>Community Manager</h4>
+                                        <span class="course-card-hours">30 horas</span>
+                                    </div>
+                                    <a class="course-card-link"
+                                       href="http://www.madrid.org/sfoc_web/2018/IFCT136PO.pdf"
+                                       target="_blank" rel="noopener noreferrer">
+                                        <i class="fas fa-file-pdf"></i>
+                                        Descargar programa
+                                    </a>
+                                </article>
+
+                                <article class="course-card">
+                                    <div>
+                                        <div class="course-card-code">IFCM039PO</div>
+                                        <h4>WordPress</h4>
+                                        <span class="course-card-hours">30 horas</span>
+                                    </div>
+                                    <a class="course-card-link"
+                                       href="https://www.fundae.es/docs/default-source/convocatorias-de-subvenciones/especialidades-formativas/IFCM039PO.pdf"
+                                       target="_blank" rel="noopener noreferrer">
+                                        <i class="fas fa-file-pdf"></i>
+                                        Descargar programa
+                                    </a>
+                                </article>
+
+                                <article class="course-card">
+                                    <div>
+                                        <div class="course-card-code">IMST016PO</div>
+                                        <h4>Adobe Photoshop CS6</h4>
+                                        <span class="course-card-hours">50 horas</span>
+                                    </div>
+                                    <a class="course-card-link"
+                                       href="https://www.fundae.es/docs/default-source/convocatorias-de-subvenciones/especialidades-formativas/IMST016PO.pdf"
+                                       target="_blank" rel="noopener noreferrer">
+                                        <i class="fas fa-file-pdf"></i>
+                                        Descargar programa
+                                    </a>
+                                </article>
+
+                            </div>
+                        </div>
+
+
+                        <!-- CATEGORÍA 4 -->
+
+                        <div class="course-category">
+
+                            <h3>
+                                <i class="fas fa-chalkboard-teacher"></i>
+                                Docencia y formación online
+                            </h3>
+
+                            <div class="course-list">
+
+                                <article class="course-card">
+                                    <div>
+                                        <div class="course-card-code">SSCE002PO</div>
+                                        <h4>Acreditación docente para teleformación: formador/a on-line</h4>
+                                        <span class="course-card-hours">60 horas</span>
+                                    </div>
+                                    <a class="course-card-link"
+                                       href="https://www.fundae.es/docs/default-source/convocatorias-de-subvenciones/especialidades-formativas---ceuta-melilla/SSCE002PO"
+                                       target="_blank" rel="noopener noreferrer">
+                                        <i class="fas fa-file-pdf"></i>
+                                        Descargar programa
+                                    </a>
+                                </article>
+
+                                <article class="course-card">
+                                    <div>
+                                        <div class="course-card-code">SSCE071PO</div>
+                                        <h4>Experto en e-learning</h4>
+                                        <span class="course-card-hours">70 horas</span>
+                                    </div>
+                                    <a class="course-card-link"
+                                       href="http://www.madrid.org/sfoc_web/2016/SSCE071PO.pdf"
+                                       target="_blank" rel="noopener noreferrer">
+                                        <i class="fas fa-file-pdf"></i>
+                                        Descargar programa
+                                    </a>
+                                </article>
+
+                                <article class="course-card">
+                                    <div>
+                                        <div class="course-card-code">SSCE074PO</div>
+                                        <h4>Formación de formadores</h4>
+                                        <span class="course-card-hours">70 horas</span>
+                                    </div>
+                                    <a class="course-card-link"
+                                       href="https://www.fundae.es/docs/default-source/convocatorias-de-subvenciones/especialidades-formativas---ceuta-melilla/SSCE074PO"
+                                       target="_blank" rel="noopener noreferrer">
+                                        <i class="fas fa-file-pdf"></i>
+                                        Descargar programa
+                                    </a>
+                                </article>
+
+                                <article class="course-card">
+                                    <div>
+                                        <div class="course-card-code">SSCE075PO</div>
+                                        <h4>Formación de formadores en e-learning</h4>
+                                        <span class="course-card-hours">120 horas</span>
+                                    </div>
+                                    <a class="course-card-link"
+                                       href="https://www.fundae.es/docs/default-source/convocatorias-de-subvenciones/especialidades-formativas---ceuta-melilla/SSCE075PO"
+                                       target="_blank" rel="noopener noreferrer">
+                                        <i class="fas fa-file-pdf"></i>
+                                        Descargar programa
+                                    </a>
+                                </article>
+
+                                <article class="course-card">
+                                    <div>
+                                        <div class="course-card-code">SSCE001PO</div>
+                                        <h4>Teleformación para docentes</h4>
+                                        <span class="course-card-hours">50 horas</span>
+                                    </div>
+                                    <a class="course-card-link"
+                                       href="http://www.madrid.org/sfoc_web/2016/SSCE001PO.pdf"
+                                       target="_blank" rel="noopener noreferrer">
+                                        <i class="fas fa-file-pdf"></i>
+                                        Descargar programa
+                                    </a>
+                                </article>
+
+                                <article class="course-card">
+                                    <div>
+                                        <div class="course-card-code">SSCE144PO</div>
+                                        <h4>Tutoría y enseñanza para e-learning</h4>
+                                        <span class="course-card-hours">100 horas</span>
+                                    </div>
+                                    <a class="course-card-link"
+                                       href="http://www.madrid.org/sfoc_web/2016/SSCE144PO.pdf"
+                                       target="_blank" rel="noopener noreferrer">
+                                        <i class="fas fa-file-pdf"></i>
+                                        Descargar programa
+                                    </a>
+                                </article>
+
+                            </div>
+                        </div>
+
+
+                        <!-- CATEGORÍA 5 -->
+
+                        <div class="course-category">
+
+                            <h3>
+                                <i class="fas fa-users"></i>
+                                Ámbito social y convivencia digital
+                            </h3>
+
+                            <div class="course-list">
+
+                                <article class="course-card">
+                                    <div>
+                                        <div class="course-card-code">SSCG014PO</div>
+                                        <h4>Ciberbullying</h4>
+                                        <span class="course-card-hours">50 horas</span>
+                                    </div>
+                                    <a class="course-card-link"
+                                       href="https://www.fundae.es/docs/default-source/convocatorias-de-subvenciones/especialidades-formativas/SSCG014PO.pdf"
+                                       target="_blank" rel="noopener noreferrer">
+                                        <i class="fas fa-file-pdf"></i>
+                                        Descargar programa
+                                    </a>
+                                </article>
+
+                            </div>
+                        </div>
+
+
+                        <div class="course-no-results" id="courseNoResults">
+                            <i class="fas fa-search"></i>
+                            No se han encontrado cursos con ese nombre o código.
+                        </div>
+
+                    </section>
+
+
+                    <!-- INSCRIPCIÓN -->
+
+                    <section class="course-detail-section">
+
+                        <h2>¿Cómo me puedo inscribir?</h2>
+
+                        <p>
+                            La inscripción en los cursos se realiza de manera
+                            online. Simplemente haz clic en el botón
+                            «Solicita tu plaza», completa tus datos y envíanos
+                            la documentación necesaria.
+                        </p>
+
+                        <ul>
+                            <li>
+                                Ficha de inscripción cumplimentada y firmada.
+                            </li>
+
+                            <li>
+                                Copia del Documento Nacional de Identidad (DNI).
+                            </li>
+                        </ul>
+
+                        <div class="course-inscription-box">
+
+                            <h3>Descargar ficha de inscripción</h3>
+
+                            <p>
+                                Puedes descargar la ficha, cumplimentarla,
+                                firmarla y enviarla junto con la copia de tu DNI.
+                            </p>
+
+                            <a class="course-download-link"
+                               href="https://www.abutarque.com/images/Fichas/MODELO_CUESTIONARIO_SELECCION_ALUMNADO.pdf"
+                               target="_blank"
+                               rel="noopener noreferrer">
+
+                                <i class="fas fa-file-pdf"></i>
+                                Descargar ficha de inscripción
+
+                            </a>
+
+                            <p>
+                                La documentación puede enviarse mediante
+                                el formulario de contacto o posteriormente
+                                por correo electrónico.
+                            </p>
+
+                            <p class="course-contact-links">
+                                <i class="fas fa-envelope"></i>
+
+                                <a href="mailto:info@abutarque.com">
+                                    info@abutarque.com
+                                </a>
+                            </p>
+
+                            <p class="course-contact-links">
+                                <i class="fas fa-phone"></i>
+
+                                <a href="tel:+34601251211">
+                                    601 251 211
+                                </a>
+                            </p>
+
+                        </div>
+
+                    </section>
+
+
+                    <!-- FUNDAE -->
+
+                    <section class="course-detail-section">
+
+                        <h2>Formación bonificada a través de FUNDAE</h2>
+
+                        <div class="fundae-box">
+
+                            <h3>¿Qué es FUNDAE?</h3>
+
+                            <p>
+                                FUNDAE es la Fundación Estatal para la
+                                Formación en el Empleo, que a través de la
+                                gestión de fondos públicos ayuda a las
+                                empresas a formar a sus trabajadores,
+                                facilitando su acceso a la oferta formativa.
+                            </p>
+
+                            <p>
+                                Nuestros cursos pueden ser bonificados en
+                                las cuotas que las empresas pagan a la
+                                Seguridad Social, a través de FUNDAE.
+                            </p>
+
+                            <p>
+                                Para acceder a esta bonificación, las
+                                empresas deben cumplir una serie de
+                                condiciones:
+                            </p>
+
+                            <ul>
+                                <li>
+                                    Ser una empresa española.
+                                </li>
+
+                                <li>
+                                    Contar, como mínimo, con un empleado
+                                    en plantilla.
+                                </li>
+
+                                <li>
+                                    Estar al corriente de las obligaciones
+                                    tributarias y con la Seguridad Social.
+                                </li>
+
+                                <li>
+                                    Conservar la documentación durante
+                                    los cuatro años posteriores a la formación.
+                                </li>
+
+                                <li>
+                                    Garantizar la gratuidad de la formación
+                                    para los trabajadores.
+                                </li>
+                            </ul>
+
+                            <div class="fundae-highlight">
+                                Los cursos pueden ser 100 % bonificados
+                                para trabajadores en activo en empresas,
+                                siempre que se cumplan los requisitos
+                                establecidos por FUNDAE.
+                            </div>
+
+                        </div>
+
+                    </section>
+
+
+                    <!-- CONTACTO -->
+
+                    <section class="course-detail-section">
+
+                        <h2>Información y consultas</h2>
+
+                        <p>
+                            Si necesitas más información sobre los cursos,
+                            sus contenidos, disponibilidad o procedimiento
+                            de inscripción, puedes contactar con nuestro equipo.
+                        </p>
+
+                        <div class="course-inscription-box">
+
+                            <h3>Contacta con nosotros</h3>
+
+                            <p class="course-contact-links">
+                                <i class="fas fa-phone"></i>
+                                <a href="tel:+34601251211">
+                                    601 251 211
+                                </a>
+                            </p>
+
+                            <p class="course-contact-links">
+                                <i class="fab fa-whatsapp"></i>
+                                <a href="https://wa.me/34601251211"
+                                   target="_blank"
+                                   rel="noopener noreferrer">
+                                    WhatsApp: 601 251 211
+                                </a>
+                            </p>
+
+                            <p class="course-contact-links">
+                                <i class="fas fa-envelope"></i>
+                                <a href="mailto:info@abutarque.com">
+                                    info@abutarque.com
+                                </a>
+                            </p>
+
+                        </div>
+
+                    </section>
+
+                </div>
+
+
+                <!-- COLUMNA DERECHA -->
+
+                <aside class="course-detail-sidebar">
+
+                    <div class="course-sidebar-summary">
+
+                        <h2>Sobre estos cursos</h2>
+
+                        <p>
+                            Formación online orientada a mejorar las
+                            competencias profesionales en diferentes
+                            sectores. Aprende desde casa con el apoyo
+                            y seguimiento de un tutor.
+                        </p>
+
+                    </div>
+
+
+                    <!-- DATOS CLAVE -->
+
+                    <div class="course-sidebar-data">
+
+                        <div class="course-sidebar-item">
+                            <i class="fas fa-book-open"></i>
+                            <span>Cursos disponibles</span>
+                            <strong>34 especialidades</strong>
+                        </div>
+
+                        <div class="course-sidebar-item">
+                            <i class="fas fa-clock"></i>
+                            <span>Duración</span>
+                            <strong>20 - 120 horas</strong>
+                        </div>
+
+                        <div class="course-sidebar-item">
+                            <i class="fas fa-laptop"></i>
+                            <span>Modalidad</span>
+                            <strong>Online</strong>
+                        </div>
+
+                        <div class="course-sidebar-item">
+                            <i class="fas fa-chalkboard-teacher"></i>
+                            <span>Seguimiento</span>
+                            <strong>Tutor especializado</strong>
+                        </div>
+
+                        <div class="course-sidebar-item">
+                            <i class="fas fa-building"></i>
+                            <span>Bonificación</span>
+                            <strong>Posibilidad FUNDAE</strong>
+                        </div>
+
+                        <div class="course-sidebar-item">
+                            <i class="fas fa-globe"></i>
+                            <span>Lugar de impartición</span>
+                            <strong>Campus virtual</strong>
+                        </div>
+
+                    </div>
+
+
+                    <!-- LOGOTIPOS -->
+
+                    <div class="course-sidebar-logos">
+
+                        <h3>Entidades colaboradoras</h3>
+
+                        <img
+                            src="../assets/logos/sepe-logo.png"
+                            alt="Servicio Público de Empleo Estatal"
+                        >
+
+                        <img
+                            src="../assets/logos/next-gen-logo.png"
+                            alt="Unión Europea"
+                        >
+
+                    </div>
+
+                </aside>
+
+            </div>
+
+
+            <!-- BOTÓN DE INSCRIPCIÓN -->
+
+            <div class="course-detail-cta">
+
+                <a href="../contacto.html">
+                    <i class="fas fa-paper-plane"></i>
+                    Solicita tu plaza
+                </a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+</main>
+
+
+<!-- PIE DE PÁGINA -->
+
+<footer>
+
+    <div class="container">
+
+        <div class="footer-grid">
+
+            <div>
+                <h3>Centro de Estudios Butarque</h3>
+
+                <p>Av. del Mediterráneo, 13, Local 3</p>
+                <p>28341 Valdemoro (Madrid)</p>
+                <p>Teléfono: 601 251 211</p>
+
+                <p>
+                    <a href="../contacto.html">
+                        Formulario de contacto
+                    </a>
+                </p>
+            </div>
+
+            <div>
+                <h3>Aviso legal</h3>
+
+                <a href="#">Condiciones de uso</a>
+                <a href="#">Política de privacidad</a>
+                <a href="#">Política de cookies</a>
+                <a href="../quienes-somos.html">Política de calidad</a>
+            </div>
+
+            <div>
+                <h3>Apoyamos la calidad</h3>
+                <p>Gestión de calidad</p>
+                <img src="../assets/cursos/aenor.png"
+                     alt="Certificación de calidad AENOR"
+                     style="max-width:130px; margin-top:10px;">
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+            © 2026 Centro de Estudios Butarque |
+            La Formación que Buscas
+        </div>
+
+    </div>
+
+</footer>
+
+
+<!-- VOLVER ARRIBA -->
+
+<button id="backToTop" aria-label="Volver arriba">
+    <i class="fas fa-arrow-up"></i>
+</button>
+
+
+<!-- FUNCIONALIDAD -->
+
+<script>
+
+    // Menú móvil
+
+    const menuButton = document.getElementById("menuButton");
+    const navLinks = document.getElementById("navLinks");
+
+    if (menuButton && navLinks) {
+
+        menuButton.addEventListener("click", () => {
+
+            const isOpen = navLinks.classList.toggle("open");
+
+            menuButton.setAttribute("aria-expanded", isOpen);
+
+        });
+
+        navLinks.querySelectorAll("a").forEach(link => {
+
+            link.addEventListener("click", () => {
+
+                navLinks.classList.remove("open");
+
+                menuButton.setAttribute("aria-expanded", "false");
+
+            });
+
+        });
+
+    }
+
+
+    // Desplegable de cursos
+
+    const coursesDropdown = document.getElementById("coursesDropdown");
+    const coursesSubmenu = document.getElementById("coursesSubmenu");
+
+    if (coursesDropdown && coursesSubmenu) {
+
+        coursesDropdown.addEventListener("click", () => {
+
+            const isOpen = coursesSubmenu.classList.toggle("open");
+
+            coursesDropdown.setAttribute("aria-expanded", isOpen);
+
+        });
+
+    }
+
+
+    // Buscador de cursos
+
+    const courseSearch = document.getElementById("courseSearch");
+    const courseCards = document.querySelectorAll(".course-card");
+    const courseCategories = document.querySelectorAll(".course-category");
+    const courseNoResults = document.getElementById("courseNoResults");
+
+    if (courseSearch) {
+
+        courseSearch.addEventListener("input", () => {
+
+            const search = courseSearch.value
+                .toLowerCase()
+                .trim();
+
+            let visibleCards = 0;
+
+            courseCards.forEach(card => {
+
+                const content = card.textContent.toLowerCase();
+
+                const matches = content.includes(search);
+
+                card.style.display = matches ? "flex" : "none";
+
+                if (matches) {
+                    visibleCards++;
+                }
+
+            });
+
+            // Ocultar categorías sin resultados
+
+            courseCategories.forEach(category => {
+
+                const cards = category.querySelectorAll(".course-card");
+
+                const hasVisibleCards = Array.from(cards).some(card => {
+                    return card.style.display !== "none";
+                });
+
+                category.style.display = hasVisibleCards ? "block" : "none";
+
+            });
+
+            courseNoResults.style.display =
+                visibleCards === 0 ? "block" : "none";
+
+        });
+
+    }
+
+
+    // Botón volver arriba
+
+    const backToTop = document.getElementById("backToTop");
+
+    if (backToTop) {
+
+        window.addEventListener("scroll", () => {
+
+            backToTop.classList.toggle(
+                "visible",
+                window.scrollY > 300
+            );
+
+        });
+
+        backToTop.addEventListener("click", () => {
+
+            window.scrollTo({
+                top: 0,
+                behavior: "smooth"
+            });
+
+        });
+
+    }
+
+</script>
+
+</body>
+</html>

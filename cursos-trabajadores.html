@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<!--
+  =======================================================================
+  PÁGINA: Cursos para trabajadores en activo (cursos-trabajadores.html)
+  DEPENDE DE: css/estilos.css · js/main.js · logo.png
+  IMÁGENES: assets/cursos/ (trabajadores-oficina.jpg + una por curso)
+  FICHAS DE CURSO: cada tarjeta enlaza a una página de la carpeta cursos/
+
+  CÓMO AÑADIR UN CURSO
+  1. Copiar una tarjeta completa  <a class="catalog-card"> ... </a>
+  2. Pegar dentro de <div class="catalog-grid">
+  3. Cambiar: enlace (href), imagen (src y alt), código, título y texto.
+  Los estilos de las tarjetas están en css/estilos.css (punto 6).
+  =======================================================================
+-->
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Cursos gratuitos para trabajadores en activo. Certificados Profesionales de Centro de Estudios Butarque.">
+<title>Cursos para trabajadores | Centro de Estudios Butarque</title>
+<!-- Iconos (Font Awesome) -->
+<link rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+<!-- Estilos comunes de toda la web -->
+<link rel="stylesheet" href="css/estilos.css">
+<!-- Menú, desplegable, "volver arriba" y año del pie -->
+<script src="js/main.js" defer></script>
+
+<style>
+/* ===== ESTILOS PROPIOS DE "CURSOS PARA TRABAJADORES" ===== */
+
+.workers-page {
+  padding-bottom: 85px;
+}
+
+/* Imagen superior a todo el ancho */
+
+.workers-hero {
+  width: 100%;
+  height: 360px;
+  position: relative;
+  overflow: hidden;
+  background: var(--cream);
+}
+
+.workers-hero img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  object-position: center 45%;
+}
+
+.workers-hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(35, 25, 24, .25), transparent 70%);
+  pointer-events: none;
+}
+
+/* Separación entre la imagen y el encabezado */
+.workers-content {
+  padding-top: 55px;
+}
+
+@media (max-width: 900px) {
+  .workers-hero { height: 300px; }
+}
+
+@media (max-width: 560px) {
+  .workers-page { padding-bottom: 60px; }
+  .workers-hero { height: 230px; }
+  .workers-content { padding-top: 40px; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- =====================================================================
+     CABECERA COMÚN
+     Es idéntica en las 7 páginas. Si cambias el menú, cámbialo en TODAS
+     (index, quienes-somos, cursos-gratuitos, cursos-desempleados,
+     cursos-trabajadores, cursos-privados y contacto).
+     La página actual lleva aria-current="page" (se pinta en rojo).
+     ===================================================================== -->
+<header>
+    <div class="container navbar">
+
+        <a href="index.html" class="brand">
+            <img src="logo.png" alt="Centro de Formación Butarque">
+        </a>
+
+        <nav class="nav-links" id="navLinks" aria-label="Menú principal">
+
+            <a href="index.html">Inicio</a>
+
+            <a href="quienes-somos.html">Quiénes somos</a>
+
+            <!-- Desplegable: el enlace va a cursos-gratuitos y la flecha abre el submenú -->
+            <div class="nav-dropdown">
+
+                <a href="cursos-gratuitos.html" class="nav-dropdown-toggle">
+                    Cursos gratuitos
+                </a>
+
+                <button class="dropdown-arrow-button"
+                        id="coursesDropdown"
+                        aria-label="Desplegar cursos gratuitos"
+                        aria-expanded="false"
+                        aria-controls="coursesSubmenu">
+                    ▾
+                </button>
+
+                <div class="dropdown-menu" id="coursesSubmenu">
+                    <a href="cursos-desempleados.html">Desempleados</a>
+                    <a href="cursos-trabajadores.html" aria-current="page">Trabajadores</a>
+                </div>
+
+            </div>
+
+            <a href="cursos-privados.html">Cursos privados</a>
+
+            <!-- Acceso al campus virtual (se abre en otra pestaña) -->
+            <a href="https://campusempleabilidad.com/centroestudiosbutarque/"
+               class="campus-link"
+               target="_blank"
+               rel="noopener noreferrer">
+                Ir al Campus
+            </a>
+
+            <a href="contacto.html">Contacto</a>
+
+        </nav>
+
+        <div class="nav-actions">
+
+            <!-- PENDIENTE: sustituir por los perfiles reales del centro
+                 (ahora apuntan a la portada de cada red social) -->
+            <div class="social-links">
+
+                <a href="https://www.instagram.com/"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   aria-label="Instagram">
+                    <i class="fa-brands fa-instagram"></i>
+                </a>
+
+                <a href="https://www.facebook.com/"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   aria-label="Facebook">
+                    <i class="fa-brands fa-facebook-f"></i>
+                </a>
+
+                <a href="https://x.com/"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   aria-label="X">
+                    <i class="fa-brands fa-x-twitter"></i>
+                </a>
+
+            </div>
+
+            <a class="whatsapp-link"
+               href="https://wa.me/34601251211"
+               target="_blank"
+               rel="noopener noreferrer"
+               aria-label="Escribir por WhatsApp">
+                <i class="fa-brands fa-whatsapp"></i>
+            </a>
+
+            <a class="phone-link" href="tel:+34601251211">
+                ☎ 601 251 211
+            </a>
+
+            <button class="menu-button"
+                    id="menuButton"
+                    aria-label="Abrir menú"
+                    aria-expanded="false"
+                    aria-controls="navLinks">
+                ☰
+            </button>
+
+        </div>
+
+    </div>
+</header>
+
+<main>
+
+  <div class="workers-page">
+
+    <!-- 1. IMAGEN SUPERIOR -->
+
+    <div class="workers-hero">
+      <img
+        src="assets/cursos/trabajadores-oficina.jpg"
+        alt="Dos personas trabajando juntas en una oficina">
+    </div>
+
+    <div class="container workers-content">
+
+      <!-- 2. ENCABEZADO -->
+
+      <div class="page-heading">
+
+        <span class="eyebrow">Formación subvencionada</span>
+
+        <h1>Cursos para Trabajadores en Activo</h1>
+
+        <h2>
+          Certificados Profesionales GRADO C
+          en modalidad online.
+        </h2>
+
+        <p>
+          Los Certificados Profesionales acreditan oficialmente
+          las competencias profesionales necesarias para
+          desarrollar una actividad laboral. Son titulaciones
+          con validez en todo el territorio nacional y permiten
+          mejorar la cualificación y ampliar las oportunidades
+          de desarrollo profesional.
+        </p>
+
+      </div>
+
+      <!-- 3. MENSAJE DESTACADO -->
+
+      <div class="highlight-message">
+        <h2>
+          OBTÉN UNA TITULACIÓN OFICIAL Y MEJORA
+          TUS POSIBILIDADES DE EMPLEO
+        </h2>
+      </div>
+
+      <!-- 4. CATÁLOGO DE CURSOS -->
+
+      <div class="catalog-heading">
+        <h2>Nuestros cursos</h2>
+        <p>
+          Formación gratuita para trabajadores en activo.
+          Consulta nuestras propuestas formativas.
+        </p>
+      </div>
+
+      <div class="catalog-grid">
+
+        <!-- CURSO 1 -->
+        <a href="cursos/operaciones-auxiliares-administrativas.html" class="catalog-card">
+          <div class="catalog-card-image">
+            <img src="assets/cursos/servicios-administrativos.jpg"
+                 alt="Operaciones auxiliares de servicios administrativos y generales" loading="lazy">
+          </div>
+          <div class="catalog-card-info">
+            <span class="catalog-code">ADGG0408</span>
+            <h3>Operaciones auxiliares de servicios administrativos y generales</h3>
+            <p>
+              Curso gratuito para trabajadores en activo,
+              subvencionado para mejorar las competencias
+              administrativas y de gestión.
+            </p>
+            <span class="catalog-card-link">Ver información del curso →</span>
+          </div>
+        </a>
+
+        <!-- CURSO 2 -->
+        <a href="cursos/grabacion-tratamiento-datos.html" class="catalog-card">
+          <div class="catalog-card-image">
+            <img src="assets/cursos/grabacion-datos.jpg"
+                 alt="Operaciones de Grabación y Tratamiento de Datos y Documentos" loading="lazy">
+          </div>
+          <div class="catalog-card-info">
+            <span class="catalog-code">ADGG0508</span>
+            <h3>Operaciones de Grabación y Tratamiento de Datos y Documentos</h3>
+            <p>
+              Curso gratuito para trabajadores en activo
+              orientado al tratamiento de información
+              y documentación.
+            </p>
+            <span class="catalog-card-link">Ver información del curso →</span>
+          </div>
+        </a>
+
+        <!-- CURSO 3 -->
+        <a href="cursos/gestion-llamadas-teleasistencia.html" class="catalog-card">
+          <div class="catalog-card-image">
+            <img src="assets/cursos/teleasistencia.jpg"
+                 alt="Gestión de llamadas de teleasistencia" loading="lazy">
+          </div>
+          <div class="catalog-card-info">
+            <span class="catalog-code">SSCG0111</span>
+            <h3>Gestión de llamadas de teleasistencia</h3>
+            <p>
+              Curso gratuito para trabajadores en activo
+              relacionado con la atención y gestión
+              de servicios de teleasistencia.
+            </p>
+            <span class="catalog-card-link">Ver información del curso →</span>
+          </div>
+        </a>
+
+        <!-- CURSO 4 -->
+        <a href="cursos/gestion-contable-auditoria.html" class="catalog-card">
+          <div class="catalog-card-image">
+            <img src="assets/cursos/gestion-contable.jpg"
+                 alt="Gestión contable y gestión administrativa para auditoría" loading="lazy">
+          </div>
+          <div class="catalog-card-info">
+            <span class="catalog-code">ADGD0108</span>
+            <h3>Gestión contable y gestión administrativa para auditoría</h3>
+            <p>
+              Curso gratuito para trabajadores en activo
+              centrado en la gestión contable y los procesos
+              administrativos de auditoría.
+            </p>
+            <span class="catalog-card-link">Ver información del curso →</span>
+          </div>
+        </a>
+
+        <!-- CURSO 5 -->
+        <a href="cursos/atencion-sociosanitaria-instituciones.html" class="catalog-card">
+          <div class="catalog-card-image">
+            <img src="assets/cursos/atencion-sociosanitaria.jpg"
+                 alt="Atención sociosanitaria a personas dependientes en instituciones sociales" loading="lazy">
+          </div>
+          <div class="catalog-card-info">
+            <span class="catalog-code">SSCS0208</span>
+            <h3>Atención Sociosanitaria a personas dependientes en Instituciones Sociales</h3>
+            <p>
+              Curso gratuito para trabajadores en activo
+              orientado a la atención y el cuidado de
+              personas dependientes.
+            </p>
+            <span class="catalog-card-link">Ver información del curso →</span>
+          </div>
+        </a>
+
+      </div>
+
+    </div>
+  </div>
+
+</main>
+
+<!-- =====================================================================
+     PIE COMÚN
+     Idéntico en las 7 páginas: si lo cambias, cámbialo en todas.
+     ===================================================================== -->
+<footer>
+  <div class="container">
+
+    <div class="footer-grid">
+
+      <div>
+        <h3>Centro de Estudios Butarque</h3>
+        <p>Av. del Mediterráneo, 13, Local 3</p>
+        <p>28341 Valdemoro (Madrid)</p>
+        <p>Teléfono: <a href="tel:+34601251211">601 251 211</a></p>
+        <p>Formación y asesoramiento.</p>
+      </div>
+
+      <div>
+        <h3>Información</h3>
+        <ul>
+          <li><a href="index.html">Inicio</a></li>
+          <li><a href="quienes-somos.html">Quiénes somos</a></li>
+          <li><a href="cursos-gratuitos.html">Cursos gratuitos</a></li>
+          <li><a href="cursos-privados.html">Cursos privados</a></li>
+          <li><a href="contacto.html">Contacto</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Información legal</h3>
+        <ul>
+          <!-- PENDIENTE: los tres "#" siguientes no llevan a ningún sitio
+               hasta que existan las páginas legales -->
+          <li><a href="#">Aviso legal</a></li>
+          <li><a href="#">Política de privacidad</a></li>
+          <li><a href="#">Política de cookies</a></li>
+          <li><a href="quienes-somos.html#politica-calidad">Política de calidad</a></li>
+        </ul>
+      </div>
+
+    </div>
+
+    <div class="footer-bottom">
+      © <span data-year>2026</span> Centro de Estudios Butarque.
+      Todos los derechos reservados.
+    </div>
+
+  </div>
+</footer>
+
+<!-- Botón "volver arriba" (lo controla js/main.js) -->
+<button id="backToTop" aria-label="Volver arriba" title="Volver arriba">↑</button>
+
+</body>
+</html>

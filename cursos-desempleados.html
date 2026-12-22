@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<!--
+  =======================================================================
+  PÁGINA: Cursos para desempleados (cursos-desempleados.html)
+  DEPENDE DE: css/estilos.css · js/main.js · logo.png
+  IMÁGENES: assets/cursos/ (una por curso + comunidad-madrid.png)
+  FICHAS DE CURSO: cada tarjeta enlaza a una página de la carpeta cursos/
+
+  CÓMO AÑADIR UN CURSO
+  1. Copiar una tarjeta completa  <a class="catalog-card"> ... </a>
+  2. Pegar dentro de <div class="catalog-grid">
+  3. Cambiar: enlace (href), imagen (src y alt), código, título y texto.
+  Los estilos de las tarjetas están en css/estilos.css (punto 6).
+  =======================================================================
+-->
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Cursos gratuitos para desempleados. Certificados profesionales y especialidades formativas en Centro de Estudios Butarque.">
+<title>Cursos para desempleados | Centro de Estudios Butarque</title>
+<!-- Iconos (Font Awesome) -->
+<link rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+<!-- Estilos comunes de toda la web -->
+<link rel="stylesheet" href="css/estilos.css">
+<!-- Menú, desplegable, "volver arriba" y año del pie -->
+<script src="js/main.js" defer></script>
+
+<style>
+/* ===== ESTILOS PROPIOS DE "CURSOS PARA DESEMPLEADOS" ===== */
+
+/* Logotipo de la Comunidad de Madrid bajo el mensaje destacado */
+.highlight-message img {
+  display: block;
+  width: min(330px, 75%);
+  height: auto;
+  object-fit: contain;
+  margin: 22px auto 0;
+}
+</style>
+</head>
+
+<body>
+
+<!-- =====================================================================
+     CABECERA COMÚN
+     Es idéntica en las 7 páginas. Si cambias el menú, cámbialo en TODAS
+     (index, quienes-somos, cursos-gratuitos, cursos-desempleados,
+     cursos-trabajadores, cursos-privados y contacto).
+     La página actual lleva aria-current="page" (se pinta en rojo).
+     ===================================================================== -->
+<header>
+    <div class="container navbar">
+
+        <a href="index.html" class="brand">
+            <img src="logo.png" alt="Centro de Formación Butarque">
+        </a>
+
+        <nav class="nav-links" id="navLinks" aria-label="Menú principal">
+
+            <a href="index.html">Inicio</a>
+
+            <a href="quienes-somos.html">Quiénes somos</a>
+
+            <!-- Desplegable: el enlace va a cursos-gratuitos y la flecha abre el submenú -->
+            <div class="nav-dropdown">
+
+                <a href="cursos-gratuitos.html" class="nav-dropdown-toggle">
+                    Cursos gratuitos
+                </a>
+
+                <button class="dropdown-arrow-button"
+                        id="coursesDropdown"
+                        aria-label="Desplegar cursos gratuitos"
+                        aria-expanded="false"
+                        aria-controls="coursesSubmenu">
+                    ▾
+                </button>
+
+                <div class="dropdown-menu" id="coursesSubmenu">
+                    <a href="cursos-desempleados.html" aria-current="page">Desempleados</a>
+                    <a href="cursos-trabajadores.html">Trabajadores</a>
+                </div>
+
+            </div>
+
+            <a href="cursos-privados.html">Cursos privados</a>
+
+            <!-- Acceso al campus virtual (se abre en otra pestaña) -->
+            <a href="https://campusempleabilidad.com/centroestudiosbutarque/"
+               class="campus-link"
+               target="_blank"
+               rel="noopener noreferrer">
+                Ir al Campus
+            </a>
+
+            <a href="contacto.html">Contacto</a>
+
+        </nav>
+
+        <div class="nav-actions">
+
+            <!-- PENDIENTE: sustituir por los perfiles reales del centro
+                 (ahora apuntan a la portada de cada red social) -->
+            <div class="social-links">
+
+                <a href="https://www.instagram.com/"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   aria-label="Instagram">
+                    <i class="fa-brands fa-instagram"></i>
+                </a>
+
+                <a href="https://www.facebook.com/"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   aria-label="Facebook">
+                    <i class="fa-brands fa-facebook-f"></i>
+                </a>
+
+                <a href="https://x.com/"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   aria-label="X">
+                    <i class="fa-brands fa-x-twitter"></i>
+                </a>
+
+            </div>
+
+            <a class="whatsapp-link"
+               href="https://wa.me/34601251211"
+               target="_blank"
+               rel="noopener noreferrer"
+               aria-label="Escribir por WhatsApp">
+                <i class="fa-brands fa-whatsapp"></i>
+            </a>
+
+            <a class="phone-link" href="tel:+34601251211">
+                ☎ 601 251 211
+            </a>
+
+            <button class="menu-button"
+                    id="menuButton"
+                    aria-label="Abrir menú"
+                    aria-expanded="false"
+                    aria-controls="navLinks">
+                ☰
+            </button>
+
+        </div>
+
+    </div>
+</header>
+
+<main>
+
+  <section class="catalog-page">
+    <div class="container">
+
+      <!-- 1. ENCABEZADO -->
+
+      <div class="page-heading">
+
+        <span class="eyebrow">Formación subvencionada</span>
+
+        <h1>Cursos para Desempleados</h1>
+
+        <h2>
+          Certificados Profesionales GRADO C y
+          Especialidades Formativas en modalidad
+          presencial y online.
+        </h2>
+
+        <p>
+          Los Certificados Profesionales acreditan oficialmente
+          las competencias profesionales adquiridas para el
+          desarrollo de una actividad laboral. Estas acreditaciones
+          tienen validez en todo el territorio nacional y permiten
+          mejorar la cualificación y las oportunidades de empleo.
+        </p>
+
+      </div>
+
+      <!-- 2. MENSAJE Y LOGOTIPO -->
+
+      <div class="highlight-message">
+
+        <h2>
+          OBTÉN UNA TITULACIÓN OFICIAL Y MEJORA
+          TUS POSIBILIDADES DE EMPLEO
+        </h2>
+
+        <img
+          src="assets/cursos/comunidad-madrid.png"
+          alt="Comunidad de Madrid. Consejería de Economía, Empleo y Hacienda">
+
+      </div>
+
+      <!-- 3. CATÁLOGO DE CURSOS -->
+
+      <div class="catalog-heading">
+        <h2>Nuestros cursos</h2>
+        <p>
+          Descubre las formaciones disponibles y encuentra
+          la que mejor se adapta a tus objetivos profesionales.
+        </p>
+      </div>
+
+      <div class="catalog-grid">
+
+        <!-- CURSO 1 -->
+        <a href="cursos/administracion-linux.html" class="catalog-card">
+          <div class="catalog-card-image">
+            <img src="assets/cursos/administracion-linux.jpg"
+                 alt="Administración de Sistemas Linux" loading="lazy">
+          </div>
+          <div class="catalog-card-info">
+            <span class="catalog-code">IFCT78</span>
+            <h3>Administración de Sistemas Linux</h3>
+            <p>
+              Formación subvencionada por la Comunidad de Madrid
+              para adquirir conocimientos en administración
+              y gestión de sistemas Linux.
+            </p>
+            <span class="catalog-card-link">Ver información del curso →</span>
+          </div>
+        </a>
+
+        <!-- CURSO 2 -->
+        <a href="cursos/ciberseguridad-riesgos.html" class="catalog-card">
+          <div class="catalog-card-image">
+            <img src="assets/cursos/ciberseguridad-riesgos.jpeg"
+                 alt="Ciberseguridad y Hacking Ético para la Gestión de Riesgos" loading="lazy">
+          </div>
+          <div class="catalog-card-info">
+            <span class="catalog-code">IFCD0031</span>
+            <h3>Ciberseguridad y Hacking Ético para la Gestión de Riesgos</h3>
+            <p>
+              Formación subvencionada por la Comunidad de Madrid
+              centrada en la seguridad informática y la gestión
+              de riesgos digitales.
+            </p>
+            <span class="catalog-card-link">Ver información del curso →</span>
+          </div>
+        </a>
+
+        <!-- CURSO 3 -->
+        <a href="cursos/hacking-etico.html" class="catalog-card">
+          <div class="catalog-card-image">
+            <img src="assets/cursos/hacking-etico.jpg"
+                 alt="Desarrollo y Actividades del Hacker Ético" loading="lazy">
+          </div>
+          <div class="catalog-card-info">
+            <span class="catalog-code">IFCD072PO</span>
+            <h3>Desarrollo y Actividades del Hacker Ético</h3>
+            <p>
+              Formación subvencionada por la Comunidad de Madrid
+              sobre técnicas, herramientas y actividades
+              relacionadas con el hacking ético.
+            </p>
+            <span class="catalog-card-link">Ver información del curso →</span>
+          </div>
+        </a>
+
+        <!-- CURSO 4 -->
+        <a href="cursos/cobol-db2.html" class="catalog-card">
+          <div class="catalog-card-image">
+            <img src="assets/cursos/cobol-db2.jpg"
+                 alt="Programación COBOL y DB2" loading="lazy">
+          </div>
+          <div class="catalog-card-info">
+            <span class="catalog-code">IFCD0033</span>
+            <h3>Programación COBOL y DB2</h3>
+            <p>
+              Formación subvencionada por la Comunidad de Madrid
+              para desarrollar conocimientos de programación
+              con COBOL y bases de datos DB2.
+            </p>
+            <span class="catalog-card-link">Ver información del curso →</span>
+          </div>
+        </a>
+
+        <!-- CURSO 5 -->
+        <a href="cursos/ciberseguridad-ciberinteligencia.html" class="catalog-card">
+          <div class="catalog-card-image">
+            <img src="assets/cursos/ciberseguridad-ciberinteligencia.jpg"
+                 alt="Ciberseguridad y Ciberinteligencia" loading="lazy">
+          </div>
+          <div class="catalog-card-info">
+            <span class="catalog-code">IFCT0018</span>
+            <h3>Ciberseguridad y Ciberinteligencia</h3>
+            <p>
+              Formación subvencionada por la Comunidad de Madrid
+              para conocer los fundamentos de la ciberseguridad
+              y la protección de la información.
+            </p>
+            <span class="catalog-card-link">Ver información del curso →</span>
+          </div>
+        </a>
+
+      </div>
+
+    </div>
+  </section>
+
+</main>
+
+<!-- =====================================================================
+     PIE COMÚN
+     Idéntico en las 7 páginas: si lo cambias, cámbialo en todas.
+     ===================================================================== -->
+<footer>
+  <div class="container">
+
+    <div class="footer-grid">
+
+      <div>
+        <h3>Centro de Estudios Butarque</h3>
+        <p>Av. del Mediterráneo, 13, Local 3</p>
+        <p>28341 Valdemoro (Madrid)</p>
+        <p>Teléfono: <a href="tel:+34601251211">601 251 211</a></p>
+        <p>Formación y asesoramiento.</p>
+      </div>
+
+      <div>
+        <h3>Información</h3>
+        <ul>
+          <li><a href="index.html">Inicio</a></li>
+          <li><a href="quienes-somos.html">Quiénes somos</a></li>
+          <li><a href="cursos-gratuitos.html">Cursos gratuitos</a></li>
+          <li><a href="cursos-privados.html">Cursos privados</a></li>
+          <li><a href="contacto.html">Contacto</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Información legal</h3>
+        <ul>
+          <!-- PENDIENTE: los tres "#" siguientes no llevan a ningún sitio
+               hasta que existan las páginas legales -->
+          <li><a href="#">Aviso legal</a></li>
+          <li><a href="#">Política de privacidad</a></li>
+          <li><a href="#">Política de cookies</a></li>
+          <li><a href="quienes-somos.html#politica-calidad">Política de calidad</a></li>
+        </ul>
+      </div>
+
+    </div>
+
+    <div class="footer-bottom">
+      © <span data-year>2026</span> Centro de Estudios Butarque.
+      Todos los derechos reservados.
+    </div>
+
+  </div>
+</footer>
+
+<!-- Botón "volver arriba" (lo controla js/main.js) -->
+<button id="backToTop" aria-label="Volver arriba" title="Volver arriba">↑</button>
+
+</body>
+</html>

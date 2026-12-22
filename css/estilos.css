@@ -1,0 +1,986 @@
+/* =========================================================================
+   estilos.css — Hoja de estilos COMÚN de toda la web
+
+   QUÉ HAY AQUÍ
+   Todo lo que comparten varias páginas: colores, cabecera, menú, pie,
+   botones, tarjetas de catálogo, etc.
+   Lo que usa UNA sola página va en el <style> de esa misma página.
+
+   ÍNDICE
+    1. Variables (colores y medidas)
+    2. Base
+    3. Cabecera y menú
+    4. Elementos generales (secciones, etiquetas, botones)
+    5. Portada (index.html)
+    6. Catálogo de cursos (desempleados, trabajadores, privados)
+    7. Pie de página
+    8. Botón "volver arriba"
+    9. Responsive
+
+   CÓMO CAMBIAR LA IMAGEN DE LA WEB
+   Para cambiar los colores hay que tocar solo las variables del punto 1.
+   ========================================================================= */
+
+
+/* 1. VARIABLES ----------------------------------------------------------- */
+
+:root {
+  --red: #a91619;        /* color principal: títulos, botones */
+  --rose-dark: #bd6264;  /* hover de botones, detalles */
+  --rose: #ffa09f;       /* cabecera, pie, franjas */
+  --peach: #ffd0b6;      /* fondos suaves */
+  --cream: #fff8f4;      /* fondos muy claros */
+  --white: #ffffff;
+  --ink: #342d2c;        /* texto principal */
+  --muted: #716664;      /* texto secundario */
+  --border: #f0dfd9;
+  --shadow: 0 12px 35px rgba(90, 35, 35, .09);
+  --radius: 18px;
+}
+
+
+/* 2. BASE ---------------------------------------------------------------- */
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  /* Evita que la cabecera fija tape el título al saltar a un #ancla */
+  scroll-padding-top: 110px;
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  color: var(--ink);
+  background: var(--white);
+  line-height: 1.6;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+}
+
+/* Ancho máximo del contenido. Úsalo en un <div> dentro de cada sección. */
+.container {
+  width: min(1160px, 91%);
+  margin: auto;
+}
+
+
+/* 3. CABECERA Y MENÚ ----------------------------------------------------- */
+/* El HTML de la cabecera es el mismo en todas las páginas. */
+
+header {
+  background: var(--rose);
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  box-shadow: 0 3px 15px rgba(80, 20, 20, .08);
+}
+
+.navbar {
+  min-height: 100px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 25px;
+}
+
+.brand img {
+  width: 105px;
+  height: 90px;
+  object-fit: contain;
+  display: block;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.nav-links a {
+  transition: color .2s;
+}
+
+/* aria-current="page" lo lleva el enlace de la página en la que estás */
+.nav-links a:hover,
+.nav-links a[aria-current="page"] {
+  color: var(--red);
+}
+
+/* Botón del campus (destacado) */
+.campus-link {
+  background: var(--red);
+  color: var(--white) !important; /* !important: gana a .nav-links a:hover */
+  padding: 9px 14px;
+  border-radius: 25px;
+  font-size: 13px;
+  font-weight: bold;
+  white-space: nowrap;
+  transition: background .2s, transform .2s;
+}
+
+.campus-link:hover {
+  background: var(--rose-dark);
+  transform: translateY(-2px);
+}
+
+/* Desplegable "Cursos gratuitos" */
+
+.nav-dropdown {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.nav-dropdown-toggle {
+  white-space: nowrap;
+}
+
+.dropdown-arrow-button {
+  border: none;
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+  font-size: 16px;
+  line-height: 1;
+  padding: 3px 5px;
+  transition: transform .2s, color .2s;
+}
+
+.dropdown-arrow-button:hover {
+  color: var(--red);
+}
+
+.nav-dropdown.open .dropdown-arrow-button {
+  transform: rotate(180deg);
+}
+
+.dropdown-menu {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: -15px;
+  min-width: 190px;
+  padding: 10px;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+  z-index: 30;
+}
+
+.dropdown-menu a {
+  display: block;
+  padding: 10px 12px;
+  border-radius: 7px;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: background .2s, color .2s;
+}
+
+.dropdown-menu a:hover {
+  background: var(--cream);
+  color: var(--red);
+}
+
+/* Se muestra al pasar el ratón, al enfocar con teclado o al pulsar la flecha */
+.nav-dropdown:hover .dropdown-menu,
+.nav-dropdown:focus-within .dropdown-menu,
+.nav-dropdown.open .dropdown-menu {
+  display: block;
+}
+
+/* Acciones de la derecha: redes, WhatsApp, teléfono, botón de menú móvil */
+
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.social-links {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.social-links a {
+  color: var(--red);
+  font-size: 19px;
+  transition: .2s;
+}
+
+.social-links a:hover {
+  color: var(--white);
+  transform: translateY(-2px);
+}
+
+.whatsapp-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 37px;
+  height: 37px;
+  flex: 0 0 37px;
+  border-radius: 50%;
+  background: #25D366;
+  color: var(--white);
+  font-size: 20px;
+  line-height: 1;
+  transition: transform .2s, background .2s;
+}
+
+.whatsapp-link:hover {
+  background: #1ebe5d;
+  transform: translateY(-2px);
+}
+
+.phone-link {
+  background: var(--peach);
+  border-radius: 30px;
+  padding: 10px 16px;
+  font-size: 13px;
+  font-weight: bold;
+}
+
+.menu-button {
+  display: none; /* solo se ve en móvil (ver punto 9) */
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  font-size: 27px;
+  cursor: pointer;
+}
+
+
+/* 4. ELEMENTOS GENERALES ------------------------------------------------- */
+
+section {
+  padding: 85px 0;
+}
+
+/* Etiqueta pequeña sobre los títulos */
+.eyebrow {
+  display: inline-block;
+  background: var(--rose);
+  color: var(--red);
+  padding: 7px 15px;
+  border-radius: 30px;
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin-bottom: 20px;
+}
+
+.button {
+  display: inline-block;
+  border: 0;
+  border-radius: 30px;
+  background: var(--red);
+  color: var(--white);
+  padding: 14px 24px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: .2s;
+}
+
+.button:hover {
+  background: var(--rose-dark);
+  transform: translateY(-2px);
+}
+
+.button.light {
+  background: var(--peach);
+  color: var(--red);
+}
+
+/* Título + texto centrados que abren una sección */
+.section-heading {
+  text-align: center;
+  margin-bottom: 45px;
+}
+
+.section-heading .eyebrow {
+  margin-bottom: 10px;
+}
+
+.section-heading h1,
+.section-heading h2 {
+  font-size: clamp(28px, 4vw, 39px);
+  line-height: 1.2;
+  margin-bottom: 12px;
+}
+
+.section-heading p {
+  color: var(--muted);
+  max-width: 650px;
+  margin: auto;
+}
+
+/* Encabezado de las páginas de catálogo: h1, subtítulo (h2) y texto */
+.page-heading {
+  max-width: 950px;
+  margin: 0 auto 35px;
+  text-align: center;
+}
+
+.page-heading h1 {
+  font-size: clamp(30px, 4vw, 44px);
+  color: var(--red);
+  line-height: 1.2;
+  margin-bottom: 16px;
+}
+
+.page-heading h2 {
+  font-size: clamp(19px, 2.5vw, 25px);
+  font-weight: 500;
+  line-height: 1.4;
+  margin-bottom: 18px;
+}
+
+.page-heading p {
+  max-width: 820px;
+  margin: auto;
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+/* Frase destacada en mayúsculas */
+.highlight-message {
+  text-align: center;
+  margin: 0 auto 55px;
+}
+
+.highlight-message h2 {
+  color: var(--red);
+  font-size: clamp(20px, 3vw, 27px);
+  font-weight: 800;
+  line-height: 1.4;
+}
+
+
+/* 5. PORTADA (index.html) ------------------------------------------------ */
+
+.hero {
+  min-height: 570px;
+  display: flex;
+  align-items: center;
+  background:
+    linear-gradient(90deg, rgba(35, 25, 24, .75), rgba(35, 25, 24, .12)),
+    url("https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=2000&q=85")
+    center/cover;
+}
+
+.hero-content {
+  color: var(--white);
+  max-width: 650px;
+  padding: 85px 0;
+}
+
+.hero h1 {
+  font-size: clamp(38px, 5vw, 65px);
+  line-height: 1.08;
+  margin-bottom: 22px;
+  letter-spacing: -2px;
+}
+
+.hero p {
+  font-size: 18px;
+  max-width: 510px;
+  color: rgba(255, 255, 255, .92);
+  margin-bottom: 30px;
+}
+
+.message-strip {
+  background: var(--rose);
+  text-align: center;
+  padding: 30px 20px;
+}
+
+.message-strip h2 {
+  font-size: clamp(21px, 3vw, 30px);
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+/* Bloque "Conócenos" */
+
+.about {
+  background: var(--cream);
+}
+
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 65px;
+}
+
+.about-image {
+  min-height: 420px;
+  border-radius: var(--radius);
+  background:
+    url("https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=1000&q=85")
+    center/cover;
+  box-shadow: var(--shadow);
+}
+
+.about-text h2 {
+  font-size: 37px;
+  line-height: 1.2;
+  margin-bottom: 20px;
+}
+
+.about-text p {
+  color: var(--muted);
+  margin-bottom: 18px;
+}
+
+.values {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  margin: 25px 0 30px;
+}
+
+.value {
+  background: var(--peach);
+  padding: 17px;
+  border-radius: 12px;
+  text-align: center;
+  font-weight: bold;
+  color: var(--red);
+  font-size: 14px;
+}
+
+/* Tarjetas de la portada (las crea el script de index.html) */
+
+.courses {
+  background: var(--white);
+}
+
+.courses-more {
+  text-align: center;
+  margin-top: 40px;
+}
+
+.course-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+}
+
+.course-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  transition: transform .25s;
+}
+
+.course-card:hover {
+  transform: translateY(-6px);
+}
+
+.course-image {
+  position: relative;
+  aspect-ratio: 3 / 4;
+  width: 100%;
+  background: #f5e6df;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.course-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+/* Tarjeta "próximamente": imagen borrosa + etiqueta encima */
+.course-image.coming-soon {
+  background: linear-gradient(145deg, #f6d8cc, #d9a5a0);
+}
+
+.course-image.coming-soon img {
+  filter: blur(4px) brightness(.65);
+  transform: scale(1.04);
+}
+
+.coming-soon-label {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: var(--red);
+  color: var(--white);
+  padding: 12px 17px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: bold;
+  letter-spacing: 1px;
+  text-align: center;
+  width: max-content;
+  max-width: 90%;
+  box-shadow: var(--shadow);
+}
+
+.course-info {
+  padding: 22px;
+}
+
+.course-tag {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: bold;
+  color: var(--red);
+  background: #ffe9e2;
+  padding: 5px 10px;
+  border-radius: 20px;
+  margin-bottom: 12px;
+}
+
+.course-info h3 {
+  font-size: 19px;
+  line-height: 1.35;
+  margin-bottom: 12px;
+}
+
+.course-info p {
+  color: var(--muted);
+  font-size: 14px;
+  margin-bottom: 20px;
+}
+
+.course-link {
+  font-size: 14px;
+  font-weight: bold;
+  color: var(--red);
+}
+
+.course-link:hover {
+  text-decoration: underline;
+}
+
+/* Franja de contacto al final de la portada */
+
+.contact-banner {
+  background: var(--peach);
+  padding: 55px 25px;
+  text-align: center;
+}
+
+.contact-banner h2 {
+  font-size: 32px;
+  margin-bottom: 12px;
+}
+
+.contact-banner p {
+  color: #59413c;
+  margin-bottom: 25px;
+}
+
+
+/* 6. CATÁLOGO DE CURSOS -------------------------------------------------- */
+/* Lo usan cursos-desempleados.html, cursos-trabajadores.html y
+   cursos-privados.html. Para añadir un curso, hay que copiar una tarjeta
+   <a class="catalog-card"> completar y cambiar sus textos. */
+
+.catalog-page {
+  padding: 65px 0 85px;
+  background: var(--white);
+}
+
+.catalog-heading {
+  text-align: center;
+  margin-bottom: 35px;
+}
+
+.catalog-heading h2 {
+  font-size: 30px;
+  margin-bottom: 8px;
+}
+
+.catalog-heading p {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.catalog-grid {
+  max-width: 1100px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 25px;
+}
+
+.catalog-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  color: var(--ink);
+  transition: transform .25s ease, box-shadow .25s ease;
+}
+
+.catalog-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 17px 38px rgba(90, 35, 35, .15);
+}
+
+.catalog-card-image {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  background: var(--cream);
+  overflow: hidden;
+}
+
+.catalog-card-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform .35s ease;
+}
+
+.catalog-card:hover .catalog-card-image img {
+  transform: scale(1.05);
+}
+
+/* Cuando todavía no hay foto: se muestra un texto sobre fondo de color */
+.catalog-card-image.coming-soon {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 15px;
+  background: linear-gradient(135deg, var(--peach), var(--rose));
+  color: var(--rose-dark);
+  text-align: center;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.catalog-card-info {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 22px;
+}
+
+.catalog-code {
+  display: inline-block;
+  width: fit-content;
+  color: var(--red);
+  background: #ffe9e2;
+  border-radius: 20px;
+  padding: 5px 11px;
+  font-size: 11px;
+  font-weight: bold;
+  margin-bottom: 12px;
+}
+
+.catalog-card h3 {
+  font-size: 18px;
+  line-height: 1.4;
+  margin-bottom: 13px;
+}
+
+.catalog-card p {
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.65;
+  margin-bottom: 20px;
+}
+
+.catalog-card-link {
+  margin-top: auto;
+  padding-top: 12px;
+  color: var(--red);
+  font-size: 14px;
+  font-weight: bold;
+}
+
+.catalog-card:hover .catalog-card-link {
+  text-decoration: underline;
+}
+
+/* Imagen de cabecera de las fichas de curso (carpeta cursos/) */
+.course-detail-header > img {
+  width: 100%;
+  max-width: 420px;
+  height: 260px;
+  object-fit: cover;
+  border-radius: 18px;
+  flex-shrink: 0;
+}
+
+
+/* 7. PIE DE PÁGINA ------------------------------------------------------- */
+
+footer {
+  background: var(--rose);
+  padding: 55px 0 20px;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr 1fr;
+  gap: 40px;
+  margin-bottom: 40px;
+}
+
+footer h3 {
+  color: var(--red);
+  margin-bottom: 15px;
+  font-size: 17px;
+}
+
+footer p,
+footer a {
+  font-size: 13px;
+  color: #493536;
+}
+
+footer li {
+  list-style: none;
+  margin-bottom: 7px;
+}
+
+footer a:hover {
+  text-decoration: underline;
+}
+
+.footer-bottom {
+  text-align: center;
+  border-top: 1px solid rgba(120, 30, 30, .18);
+  padding-top: 20px;
+  font-size: 12px;
+  color: #654b4b;
+}
+
+
+/* 8. BOTÓN "VOLVER ARRIBA" ----------------------------------------------- */
+/* Lo muestra u oculta js/main.js añadiendo/quitando la clase .visible */
+
+#backToTop {
+  position: fixed;
+  bottom: 25px;
+  right: 25px;
+  width: 48px;
+  height: 48px;
+  border: none;
+  border-radius: 50%;
+  background: var(--red);
+  color: var(--white);
+  font-size: 25px;
+  font-weight: bold;
+  cursor: pointer;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(10px);
+  transition: opacity .25s ease, transform .25s ease,
+              visibility .25s ease, background .25s ease;
+  z-index: 9999;
+  box-shadow: var(--shadow);
+}
+
+#backToTop.visible {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+#backToTop:hover {
+  background: var(--rose-dark);
+}
+
+
+/* 9. RESPONSIVE ---------------------------------------------------------- */
+
+@media (max-width: 900px) {
+
+  .course-grid,
+  .catalog-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 850px) {
+
+  /* Menú móvil: la lista de enlaces se despliega bajo la cabecera */
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: var(--rose);
+    padding: 20px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 17px;
+  }
+
+  .nav-links.open {
+    display: flex;
+  }
+
+  .menu-button {
+    display: block;
+  }
+
+  .social-links,
+  .phone-link {
+    display: none;
+  }
+
+  /* Desplegable en móvil: el submenú va debajo del enlace, no al lado */
+  .nav-dropdown {
+    width: 100%;
+    flex-wrap: wrap;
+  }
+
+  .nav-dropdown-toggle {
+    flex: 1;
+  }
+
+  .dropdown-arrow-button {
+    font-size: 21px;
+    padding: 5px 10px;
+  }
+
+  .dropdown-menu {
+    position: static;
+    width: 100%;
+    min-width: 0;
+    margin-top: 5px;
+    padding: 5px 10px;
+    box-shadow: none;
+    border: none;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, .35);
+  }
+
+  .dropdown-menu a {
+    padding: 10px;
+    white-space: normal;
+  }
+
+  /* En móvil no hay "hover": solo se abre con la flecha (.open) */
+  .nav-dropdown:hover .dropdown-menu,
+  .nav-dropdown:focus-within .dropdown-menu {
+    display: none;
+  }
+
+  .nav-dropdown.open .dropdown-menu {
+    display: block;
+  }
+
+  .campus-link {
+    display: inline-block;
+  }
+
+  .about-grid {
+    grid-template-columns: 1fr;
+    gap: 35px;
+  }
+
+  .about-image {
+    min-height: 300px;
+  }
+}
+
+@media (max-width: 700px) {
+
+  .footer-grid {
+    grid-template-columns: 1fr;
+    gap: 25px;
+  }
+}
+
+@media (max-width: 560px) {
+
+  html {
+    scroll-padding-top: 90px;
+  }
+
+  .navbar {
+    min-height: 78px;
+  }
+
+  .brand img {
+    width: 85px;
+    height: 72px;
+  }
+
+  section {
+    padding: 60px 0;
+  }
+
+  .hero {
+    min-height: 510px;
+  }
+
+  .hero-content {
+    padding: 65px 0;
+  }
+
+  .course-grid,
+  .values {
+    grid-template-columns: 1fr;
+  }
+
+  .catalog-page {
+    padding: 45px 0 60px;
+  }
+
+  .catalog-grid {
+    grid-template-columns: 1fr;
+    max-width: 420px;
+  }
+
+  .page-heading {
+    margin-bottom: 25px;
+  }
+
+  .highlight-message {
+    margin-bottom: 40px;
+  }
+
+  .catalog-heading h2 {
+    font-size: 26px;
+  }
+}
+
+@media (max-width: 768px) {
+
+  .course-detail-header > img {
+    max-width: 100%;
+    height: 220px;
+  }
+}

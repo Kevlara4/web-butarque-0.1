@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<!--
+  =======================================================================
+  PÁGINA: Portada (index.html)
+  DEPENDE DE: css/estilos.css · js/main.js · logo.png
+              (imágenes de los cursos en assets/cursos/)
+
+  CÓMO EDITARLA
+  - Añadir / quitar / ocultar un curso de la portada: ver la lista
+    "cursos" en el bloque de script del final de esta página.
+  - Menú y pie: son comunes a todas las páginas (ver los comentarios).
+  - Las dos fotos grandes (portada y "Conócenos") se cargan desde
+    Unsplash; están en css/estilos.css (.hero y .about-image).
+  =======================================================================
+-->
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Centro de Formación Butarque. Formación profesional, cursos gratuitos y formación privada.">
+<title>Centro de Formación Butarque</title>
+<!-- Iconos (Font Awesome) -->
+<link rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+<!-- Estilos comunes de toda la web -->
+<link rel="stylesheet" href="css/estilos.css">
+<!-- Menú, desplegable, "volver arriba" y año del pie -->
+<script src="js/main.js" defer></script>
+</head>
+
+<body>
+
+<!-- =====================================================================
+     CABECERA COMÚN
+     Es idéntica en las 7 páginas. Si cambias el menú, cámbialo en TODAS
+     (index, quienes-somos, cursos-gratuitos, cursos-desempleados,
+     cursos-trabajadores, cursos-privados y contacto).
+     La página actual lleva aria-current="page" (se pinta en rojo).
+     ===================================================================== -->
+<header>
+    <div class="container navbar">
+
+        <a href="index.html" class="brand">
+            <img src="logo.png" alt="Centro de Formación Butarque">
+        </a>
+
+        <nav class="nav-links" id="navLinks" aria-label="Menú principal">
+
+            <a href="index.html" aria-current="page">Inicio</a>
+
+            <a href="quienes-somos.html">Quiénes somos</a>
+
+            <!-- Desplegable: el enlace va a cursos-gratuitos y la flecha abre el submenú -->
+            <div class="nav-dropdown">
+
+                <a href="cursos-gratuitos.html" class="nav-dropdown-toggle">
+                    Cursos gratuitos
+                </a>
+
+                <button class="dropdown-arrow-button"
+                        id="coursesDropdown"
+                        aria-label="Desplegar cursos gratuitos"
+                        aria-expanded="false"
+                        aria-controls="coursesSubmenu">
+                    ▾
+                </button>
+
+                <div class="dropdown-menu" id="coursesSubmenu">
+                    <a href="cursos-desempleados.html">Desempleados</a>
+                    <a href="cursos-trabajadores.html">Trabajadores</a>
+                </div>
+
+            </div>
+
+            <a href="cursos-privados.html">Cursos privados</a>
+
+            <!-- Acceso al campus virtual (se abre en otra pestaña) -->
+            <a href="https://campusempleabilidad.com/centroestudiosbutarque/"
+               class="campus-link"
+               target="_blank"
+               rel="noopener noreferrer">
+                Ir al Campus
+            </a>
+
+            <a href="contacto.html">Contacto</a>
+
+        </nav>
+
+        <div class="nav-actions">
+
+            <!-- PENDIENTE: sustituir por los perfiles reales del centro
+                 (ahora apuntan a la portada de cada red social) -->
+            <div class="social-links">
+
+                <a href="https://www.instagram.com/"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   aria-label="Instagram">
+                    <i class="fa-brands fa-instagram"></i>
+                </a>
+
+                <a href="https://www.facebook.com/"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   aria-label="Facebook">
+                    <i class="fa-brands fa-facebook-f"></i>
+                </a>
+
+                <a href="https://x.com/"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   aria-label="X">
+                    <i class="fa-brands fa-x-twitter"></i>
+                </a>
+
+            </div>
+
+            <a class="whatsapp-link"
+               href="https://wa.me/34601251211"
+               target="_blank"
+               rel="noopener noreferrer"
+               aria-label="Escribir por WhatsApp">
+                <i class="fa-brands fa-whatsapp"></i>
+            </a>
+
+            <a class="phone-link" href="tel:+34601251211">
+                ☎ 601 251 211
+            </a>
+
+            <button class="menu-button"
+                    id="menuButton"
+                    aria-label="Abrir menú"
+                    aria-expanded="false"
+                    aria-controls="navLinks">
+                ☰
+            </button>
+
+        </div>
+
+    </div>
+</header>
+
+<main>
+
+<!-- ====================== INICIO ====================== -->
+
+<section class="hero" id="inicio">
+  <div class="container">
+    <div class="hero-content">
+
+      <span class="eyebrow">Centro de Formación Butarque</span>
+
+      <h1>Encuentra la formación que buscas.</h1>
+
+      <p>
+        Impulsa tu futuro profesional con una formación
+        adaptada a tus necesidades y horarios.
+      </p>
+
+      <a href="#cursos" class="button light">
+        Descubre nuestros cursos →
+      </a>
+
+    </div>
+  </div>
+</section>
+
+<div class="message-strip">
+  <div class="container">
+    <h2>
+      La formación es la herramienta más poderosa para ser libre.
+      <br>¡Es tu momento!
+    </h2>
+  </div>
+</div>
+
+<!-- ====================== QUIÉNES SOMOS (resumen) ====================== -->
+
+<section class="about" id="nosotros">
+  <div class="container about-grid">
+
+    <!-- La foto es el fondo de este div (ver .about-image en estilos.css) -->
+    <div class="about-image" role="img"
+         aria-label="Profesionales trabajando en un entorno formativo">
+    </div>
+
+    <div class="about-text">
+      <span class="eyebrow">Conócenos</span>
+
+      <h2>Formación para avanzar.</h2>
+
+      <p>
+        Estudios, Ideas y Asesoramiento, S.L. es una empresa
+        dedicada a la formación privada y formación continua
+        ocupacional, así como a la comercialización de cursos.
+      </p>
+
+      <p>
+        Nuestro objetivo es ofrecer formación de calidad,
+        facilitar el aprendizaje y mejorar las oportunidades
+        profesionales de nuestros alumnos.
+      </p>
+
+      <div class="values">
+        <div class="value">Calidad</div>
+        <div class="value">Compromiso</div>
+        <div class="value">Profesionalidad</div>
+      </div>
+
+      <a href="quienes-somos.html" class="button">
+        Conocer más sobre nosotros
+      </a>
+    </div>
+
+  </div>
+</section>
+
+<!-- ====================== CURSOS ====================== -->
+<!-- Las tarjetas NO se escriben aquí: las genera el script del final
+     de la página a partir de la lista "cursos". -->
+
+<section class="courses" id="cursos">
+  <div class="container">
+
+    <div class="section-heading">
+      <span class="eyebrow">Aprende y crece</span>
+      <h2>Nuestros cursos</h2>
+      <p>
+        Descubre algunas de nuestras propuestas formativas
+        y encuentra la que mejor se adapta a ti.
+      </p>
+    </div>
+
+    <div class="course-grid" id="courseGrid"></div>
+
+    <div class="courses-more">
+      <a href="cursos-gratuitos.html" class="button">
+        Consultar todos los cursos
+      </a>
+    </div>
+
+  </div>
+</section>
+
+<!-- ====================== CONTACTO ====================== -->
+
+<section class="contact-banner" id="contacto">
+  <div class="container">
+
+    <span class="eyebrow">Estamos para ayudarte</span>
+
+    <h2>¿Buscas más información?</h2>
+
+    <p>
+      Ponte en contacto con nosotros y te ayudaremos
+      a encontrar la formación que necesitas.
+    </p>
+
+    <a href="tel:+34601251211" class="button">
+      ☎ Llámanos: 601 251 211
+    </a>
+
+  </div>
+</section>
+
+</main>
+
+<!-- =====================================================================
+     PIE COMÚN
+     Idéntico en las 7 páginas: si lo cambias, cámbialo en todas.
+     ===================================================================== -->
+<footer>
+  <div class="container">
+
+    <div class="footer-grid">
+
+      <div>
+        <h3>Centro de Estudios Butarque</h3>
+        <p>Av. del Mediterráneo, 13, Local 3</p>
+        <p>28341 Valdemoro (Madrid)</p>
+        <p>Teléfono: <a href="tel:+34601251211">601 251 211</a></p>
+        <p>Formación y asesoramiento.</p>
+      </div>
+
+      <div>
+        <h3>Información</h3>
+        <ul>
+          <li><a href="index.html">Inicio</a></li>
+          <li><a href="quienes-somos.html">Quiénes somos</a></li>
+          <li><a href="cursos-gratuitos.html">Cursos gratuitos</a></li>
+          <li><a href="cursos-privados.html">Cursos privados</a></li>
+          <li><a href="contacto.html">Contacto</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Información legal</h3>
+        <ul>
+          <!-- PENDIENTE: los tres "#" siguientes no llevan a ningún sitio
+               hasta que existan las páginas legales -->
+          <li><a href="#">Aviso legal</a></li>
+          <li><a href="#">Política de privacidad</a></li>
+          <li><a href="#">Política de cookies</a></li>
+          <li><a href="quienes-somos.html#politica-calidad">Política de calidad</a></li>
+        </ul>
+      </div>
+
+    </div>
+
+    <div class="footer-bottom">
+      © <span data-year>2026</span> Centro de Estudios Butarque.
+      Todos los derechos reservados.
+    </div>
+
+  </div>
+</footer>
+
+<!-- Botón "volver arriba" (lo controla js/main.js) -->
+<button id="backToTop" aria-label="Volver arriba" title="Volver arriba">↑</button>
+
+<script>
+/* =======================================================================
+   CONTENIDO EDITABLE: CURSOS DE LA PORTADA
+   =======================================================================
+
+   Para AÑADIR un curso: copia uno de los bloques { ... } (sin olvidar la
+   coma entre bloques) y cambia sus campos.
+   Para QUITARLO: borra su bloque.
+   Para OCULTARLO sin borrarlo: pon  visible: false
+
+   Campos:
+     titulo       Nombre del curso.
+     codigo       Código oficial (se muestra delante de la descripción).
+     categoria    Etiqueta pequeña sobre el título.
+     descripcion  Frase corta.
+     imagen       Ruta de la imagen ("" si todavía no hay).
+     estado       "disponible"  -> tarjeta normal
+                  "proximamente" -> imagen borrosa + etiqueta PRÓXIMAMENTE
+     visible      true / false
+     enlace       (opcional) a dónde lleva el enlace. Si no se pone,
+                  va a la franja de contacto de esta misma página.
+*/
+
+const cursos = [
+
+  {
+    titulo: "Desarrollo de actividades de Hacking Ético",
+    codigo: "IFCD072PO",
+    categoria: "Curso gratuito",
+    descripcion: "Formación especializada en seguridad informática y hacking ético.",
+    imagen: "assets/cursos/hacking-etico.jpg",
+    estado: "disponible",
+    visible: true
+  },
+
+  {
+    titulo: "Ciberseguridad y Ciberinteligencia",
+    codigo: "IFCT0018",
+    categoria: "Curso gratuito",
+    descripcion: "Aprende los fundamentos de la ciberseguridad y la protección digital.",
+    imagen: "assets/cursos/ciberseguridad.jpg",
+    estado: "disponible",
+    visible: true
+  },
+
+  {
+    titulo: "Programación COBOL y DB2",
+    codigo: "IFCD0033",
+    categoria: "Curso gratuito",
+    descripcion: "Conoce las bases de la programación y el entorno COBOL y DB2.",
+    imagen: "assets/cursos/cobol-db2.jpg",
+    estado: "disponible",
+    visible: true
+  },
+
+  // Ejemplo de curso "próximamente". Está OCULTO a propósito: es un texto
+  // de prueba y no debe verse en la web pública. Para activarlo, cambia el
+  // título/código/descripción por los reales y pon visible: true.
+  {
+    titulo: "Competencias digitales",
+    codigo: "CURSO-DE-EJEMPLO",
+    categoria: "Próxima convocatoria",
+    descripcion: "Curso de ejemplo para mostrar cómo aparecerán las próximas formaciones.",
+    imagen: "",
+    estado: "proximamente",
+    visible: false
+  }
+
+];
+
+/* =======================================================================
+   GENERACIÓN AUTOMÁTICA DE TARJETAS (no hace falta tocar esto)
+   ======================================================================= */
+
+const courseGrid = document.getElementById("courseGrid");
+
+function crearTarjeta(curso) {
+
+  const proximamente = curso.estado === "proximamente";
+
+  // Contenedor de la tarjeta
+  const card = document.createElement("article");
+  card.className = "course-card";
+
+  // Imagen (con la etiqueta PRÓXIMAMENTE si procede)
+  const image = document.createElement("div");
+  image.className = proximamente ? "course-image coming-soon" : "course-image";
+
+  if (curso.imagen) {
+    const img = document.createElement("img");
+    img.src = curso.imagen;
+    img.alt = curso.titulo;
+    img.loading = "lazy";
+    image.appendChild(img);
+  }
+
+  if (proximamente) {
+    const label = document.createElement("span");
+    label.className = "coming-soon-label";
+    label.textContent = "PRÓXIMAMENTE";
+    image.appendChild(label);
+  }
+
+  // Texto de la tarjeta
+  const info = document.createElement("div");
+  info.className = "course-info";
+
+  const tag = document.createElement("span");
+  tag.className = "course-tag";
+  tag.textContent = curso.categoria;
+
+  const title = document.createElement("h3");
+  title.textContent = curso.titulo;
+
+  const description = document.createElement("p");
+  description.textContent = curso.codigo + " · " + curso.descripcion;
+
+  const link = document.createElement("a");
+  link.className = "course-link";
+  link.href = curso.enlace || "#contacto";
+  link.textContent = proximamente
+    ? "Consultar próxima convocatoria →"
+    : "Solicitar información →";
+
+  info.append(tag, title, description, link);
+  card.append(image, info);
+
+  return card;
+}
+
+function mostrarCursos() {
+  courseGrid.innerHTML = "";
+
+  cursos
+    .filter((curso) => curso.visible)
+    .forEach((curso) => courseGrid.appendChild(crearTarjeta(curso)));
+}
+
+mostrarCursos();
+</script>
+
+</body>
+</html>

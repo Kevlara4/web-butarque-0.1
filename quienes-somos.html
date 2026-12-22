@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<!--
+  =======================================================================
+  PÁGINA: Quiénes somos (quienes-somos.html)
+  DEPENDE DE: css/estilos.css · js/main.js · logo.png
+              assets/empresa/formacion.jpg (foto de cabecera)
+
+  Esta página también contiene la POLÍTICA DE CALIDAD (id="politica-calidad").
+  El enlace "Política de calidad" del pie de todas las páginas apunta aquí.
+
+  CÓMO EDITARLA
+  - Texto de la política: bloque <article id="politica-calidad">.
+  - Compromisos: cada <div class="quality-commitment"> es uno; si añades
+    o quitas, renumera los "01, 02, 03...".
+  - Estilos: todo lo común está en css/estilos.css; en el <style> de abajo
+    solo queda lo propio de esta página (clases quality-*).
+  =======================================================================
+-->
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Conoce el Centro de Estudios Butarque, nuestra actividad y compromiso con la formación.">
+<title>Quiénes somos | Centro de Estudios Butarque</title>
+<!-- Iconos (Font Awesome) -->
+<link rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+<!-- Estilos comunes de toda la web -->
+<link rel="stylesheet" href="css/estilos.css">
+<!-- Menú, desplegable, "volver arriba" y año del pie -->
+<script src="js/main.js" defer></script>
+
+<style>
+/* ===== ESTILOS PROPIOS DE "QUIÉNES SOMOS" ===== */
+
+/* ---- Cabecera con fotografía ----
+   Ojo: la regla global "section { padding: 85px 0 }" de estilos.css también
+   afecta a esta sección y es lo que sube el texto respecto al borde inferior.
+   Si lo quieres más abajo, añade aquí "padding: 0". */
+
+.quality-hero {
+  height: 390px;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: flex-end;
+  background: #593b36; /* color de respaldo si la foto no carga */
+}
+
+.quality-hero > img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 45%;
+}
+
+/* Degradado oscuro para que se lea el texto blanco */
+.quality-hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(35, 18, 18, .78), rgba(35, 18, 18, .15));
+}
+
+.quality-hero-content {
+  position: relative;
+  z-index: 2;
+  width: min(1240px, 92%);
+  margin: 0 auto;
+  padding-bottom: 55px;
+  color: white;
+}
+
+.quality-hero h1 {
+  font-size: clamp(42px, 5.5vw, 64px);
+  line-height: 1.1;
+  margin-bottom: 10px;
+}
+
+.quality-hero p {
+  color: rgba(255, 255, 255, .9);
+  font-size: 17px;
+}
+
+/* ---- Contenido ---- */
+
+.quality-content {
+  background: #fff;
+  padding: 38px 0 55px;
+}
+
+.quality-paper {
+  max-width: 1160px;
+  margin: auto;
+}
+
+/* Fila con el nombre de la empresa y la fecha */
+.quality-topline {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  padding-bottom: 15px;
+  border-bottom: 1px solid #eadbd5;
+  margin-bottom: 27px;
+}
+
+.quality-topline h2 {
+  font-size: 25px;
+  color: var(--red);
+}
+
+.quality-topline span {
+  font-size: 14px;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+/* Introducción (texto + recuadro lateral) */
+.quality-intro {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: 42px;
+  align-items: start;
+  margin-bottom: 32px;
+}
+
+.quality-intro h3 {
+  font-size: 32px;
+  line-height: 1.25;
+  margin-bottom: 15px;
+  color: var(--ink);
+}
+
+.quality-intro p,
+.quality-paragraph {
+  font-size: 16.5px;
+  line-height: 1.7;
+  color: var(--muted);
+  margin-bottom: 12px;
+}
+
+.quality-side {
+  border-left: 3px solid var(--rose-dark);
+  padding: 5px 0 5px 20px;
+}
+
+.quality-side h3 {
+  font-size: 20px;
+  color: var(--red);
+  margin-bottom: 12px;
+}
+
+.quality-side p {
+  color: var(--muted);
+  font-size: 14.5px;
+  line-height: 1.6;
+  margin-bottom: 14px;
+}
+
+.quality-side p:last-child {
+  margin-bottom: 0;
+}
+
+/* Títulos de cada bloque (antes se llamaba "section-heading", que choca con
+   la clase del mismo nombre de estilos.css) */
+.quality-section-title {
+  font-size: 28px;
+  color: var(--red);
+  margin: 30px 0 12px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #eadbd5;
+}
+
+/* Lista numerada de compromisos */
+.quality-commitments {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 45px;
+  margin: 15px 0 25px;
+}
+
+.quality-commitment {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+  padding: 11px 0;
+  border-bottom: 1px solid #eee5e0;
+}
+
+.quality-commitment .number {
+  font-size: 19px;
+  font-weight: bold;
+  color: var(--rose-dark);
+  min-width: 30px;
+}
+
+.quality-commitment p {
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.55;
+}
+
+/* Firma */
+.quality-signature {
+  margin-top: 28px;
+  padding-top: 20px;
+  border-top: 2px solid var(--red);
+}
+
+.quality-signature strong {
+  display: block;
+  font-size: 22px;
+  color: var(--red);
+  margin: 8px 0 3px;
+}
+
+.quality-signature p {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+/* Cierre con botón */
+.quality-bottom {
+  background: var(--cream);
+  padding: 42px 20px;
+  text-align: center;
+}
+
+.quality-bottom h2 {
+  color: var(--red);
+  font-size: 30px;
+  margin-bottom: 10px;
+}
+
+.quality-bottom p {
+  color: var(--muted);
+  font-size: 16px;
+  margin-bottom: 20px;
+}
+
+/* ---- Responsive ---- */
+
+@media (max-width: 750px) {
+  .quality-hero { height: 320px; }
+  .quality-content { padding-top: 30px; }
+  .quality-intro { grid-template-columns: 1fr; gap: 20px; }
+  .quality-intro h3 { font-size: 27px; }
+  .quality-section-title { font-size: 24px; }
+  .quality-commitments { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 480px) {
+  .quality-topline { flex-direction: column; align-items: flex-start; }
+  .quality-topline h2 { font-size: 21px; }
+  .quality-intro p,
+  .quality-paragraph { font-size: 15.5px; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- =====================================================================
+     CABECERA COMÚN
+     Es idéntica en las 7 páginas. Si cambias el menú, cámbialo en TODAS
+     (index, quienes-somos, cursos-gratuitos, cursos-desempleados,
+     cursos-trabajadores, cursos-privados y contacto).
+     La página actual lleva aria-current="page" (se pinta en rojo).
+     ===================================================================== -->
+<header>
+    <div class="container navbar">
+
+        <a href="index.html" class="brand">
+            <img src="logo.png" alt="Centro de Formación Butarque">
+        </a>
+
+        <nav class="nav-links" id="navLinks" aria-label="Menú principal">
+
+            <a href="index.html">Inicio</a>
+
+            <a href="quienes-somos.html" aria-current="page">Quiénes somos</a>
+
+            <!-- Desplegable: el enlace va a cursos-gratuitos y la flecha abre el submenú -->
+            <div class="nav-dropdown">
+
+                <a href="cursos-gratuitos.html" class="nav-dropdown-toggle">
+                    Cursos gratuitos
+                </a>
+
+                <button class="dropdown-arrow-button"
+                        id="coursesDropdown"
+                        aria-label="Desplegar cursos gratuitos"
+                        aria-expanded="false"
+                        aria-controls="coursesSubmenu">
+                    ▾
+                </button>
+
+                <div class="dropdown-menu" id="coursesSubmenu">
+                    <a href="cursos-desempleados.html">Desempleados</a>
+                    <a href="cursos-trabajadores.html">Trabajadores</a>
+                </div>
+
+            </div>
+
+            <a href="cursos-privados.html">Cursos privados</a>
+
+            <!-- Acceso al campus virtual (se abre en otra pestaña) -->
+            <a href="https://campusempleabilidad.com/centroestudiosbutarque/"
+               class="campus-link"
+               target="_blank"
+               rel="noopener noreferrer">
+                Ir al Campus
+            </a>
+
+            <a href="contacto.html">Contacto</a>
+
+        </nav>
+
+        <div class="nav-actions">
+
+            <!-- PENDIENTE: sustituir por los perfiles reales del centro
+                 (ahora apuntan a la portada de cada red social) -->
+            <div class="social-links">
+
+                <a href="https://www.instagram.com/"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   aria-label="Instagram">
+                    <i class="fa-brands fa-instagram"></i>
+                </a>
+
+                <a href="https://www.facebook.com/"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   aria-label="Facebook">
+                    <i class="fa-brands fa-facebook-f"></i>
+                </a>
+
+                <a href="https://x.com/"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   aria-label="X">
+                    <i class="fa-brands fa-x-twitter"></i>
+                </a>
+
+            </div>
+
+            <a class="whatsapp-link"
+               href="https://wa.me/34601251211"
+               target="_blank"
+               rel="noopener noreferrer"
+               aria-label="Escribir por WhatsApp">
+                <i class="fa-brands fa-whatsapp"></i>
+            </a>
+
+            <a class="phone-link" href="tel:+34601251211">
+                ☎ 601 251 211
+            </a>
+
+            <button class="menu-button"
+                    id="menuButton"
+                    aria-label="Abrir menú"
+                    aria-expanded="false"
+                    aria-controls="navLinks">
+                ☰
+            </button>
+
+        </div>
+
+    </div>
+</header>
+
+<main>
+
+  <!-- ====================== CABECERA CON FOTOGRAFÍA ====================== -->
+
+  <section class="quality-hero">
+
+    <!-- Si la imagen no existe, se oculta y queda el color de fondo -->
+    <img
+      src="assets/empresa/formacion.jpg"
+      alt="Entorno educativo y formación"
+      onerror="this.style.display='none'"
+    >
+
+    <div class="quality-hero-content">
+      <span class="eyebrow">Centro de Estudios Butarque</span>
+      <h1>Quiénes somos</h1>
+      <p>Nuestra política de calidad: formación, compromiso y mejora continua.</p>
+    </div>
+
+  </section>
+
+
+  <!-- ====================== POLÍTICA DE CALIDAD ====================== -->
+
+  <section class="quality-content">
+    <div class="container">
+
+      <article class="quality-paper" id="politica-calidad">
+
+        <div class="quality-topline">
+          <h2>Estudios, Ideas y Asesoramiento, S.L.</h2>
+          <span>6 de junio de 2022</span>
+        </div>
+
+        <!-- Introducción -->
+        <div class="quality-intro">
+
+          <div>
+            <h3>Comprometidos con la formación de calidad</h3>
+
+            <p>
+              <strong>ESTUDIOS, IDEAS Y ASESORAMIENTO</strong>
+              es una empresa dedicada a la formación
+              continua-ocupacional, así como a la
+              comercialización de cursos.
+            </p>
+
+            <p>
+              ESTUDIOS, IDEAS Y ASESORAMIENTO fue creada
+              en 2013 y desarrolla sus actividades con
+              la intención de ser una entidad de formación
+              acreditada e inscrita en el Registro Estatal
+              de Entidades de Formación para impartir
+              especialidades formativas conforme a la
+              Orden TMS/369/2019, ofreciendo formación
+              de calidad a nuestros alumnos, en un entorno
+              cada vez más competitivo.
+            </p>
+          </div>
+
+          <aside class="quality-side">
+
+            <h3>Nuestra actividad formativa</h3>
+
+            <p>
+              <strong>Certificados de Profesionalidad</strong><br>
+              Acciones formativas conducentes a su
+              obtención en modalidad teleformación.
+            </p>
+
+            <p>
+              <strong>Especialidades formativas</strong><br>
+              Acciones formativas NO conducentes a
+              Certificados de Profesionalidad incluidas
+              en el Catálogo de Especialidades Formativas
+              del SEPE, en modalidad teleformación.
+            </p>
+
+          </aside>
+
+        </div>
+
+        <!-- Sistema de gestión de calidad -->
+        <h3 class="quality-section-title">Nuestro sistema de gestión de calidad</h3>
+
+        <p class="quality-paragraph">
+          Así, queremos conseguir, a través de nuestro
+          compromiso, la implantación y plena aplicación
+          de un Sistema de Gestión conforme a la Norma
+          UNE EN ISO 9001:2015.
+        </p>
+
+        <!-- Compromisos -->
+        <h3 class="quality-section-title">Principios y compromisos</h3>
+
+        <p class="quality-paragraph">
+          Este convencimiento exige, y así lo hemos
+          asumido, el compromiso de:
+        </p>
+
+        <div class="quality-commitments">
+
+          <div class="quality-commitment">
+            <span class="number">01</span>
+            <p>Conocer y analizar las expectativas de todas las partes interesadas.</p>
+          </div>
+
+          <div class="quality-commitment">
+            <span class="number">02</span>
+            <p>Cumplir las necesidades de las partes interesadas y otros requisitos del cliente.</p>
+          </div>
+
+          <div class="quality-commitment">
+            <span class="number">03</span>
+            <p>Dotar los medios necesarios, humanos y materiales, para desarrollar nuestra misión.</p>
+          </div>
+
+          <div class="quality-commitment">
+            <span class="number">04</span>
+            <p>Mejorar de forma continua nuestras actividades y nuestro desempeño.</p>
+          </div>
+
+          <div class="quality-commitment">
+            <span class="number">05</span>
+            <p>
+              Cumplir todos los requisitos legales y otros requisitos
+              asociados a nuestros servicios y a la Norma de referencia.
+            </p>
+          </div>
+
+          <div class="quality-commitment">
+            <span class="number">06</span>
+            <p>
+              Hacer partícipe a todo nuestro personal mediante la
+              formación y sensibilización en materia de calidad.
+            </p>
+          </div>
+
+          <div class="quality-commitment">
+            <span class="number">07</span>
+            <p>Asegurar que cualquier nueva actividad iniciada sea analizada y tratada adecuadamente.</p>
+          </div>
+
+        </div>
+
+        <p class="quality-paragraph">
+          Esta Política, que es el marco de referencia
+          para el establecimiento de los objetivos y
+          compromisos anuales de calidad, es firmada
+          en representación de todos por la Directora.
+        </p>
+
+        <!-- Firma -->
+        <div class="quality-signature">
+          <p>Madrid, a 6 de junio de 2022</p>
+          <strong>Dña. Mari Carmen Sánchez</strong>
+          <p>Directora</p>
+        </div>
+
+      </article>
+
+    </div>
+  </section>
+
+
+  <!-- ====================== CIERRE ====================== -->
+
+  <section class="quality-bottom">
+    <div class="container">
+
+      <h2>Seguimos creciendo contigo.</h2>
+
+      <p>Descubre nuestra oferta formativa.</p>
+
+      <a href="cursos-gratuitos.html" class="button">
+        Ver nuestros cursos →
+      </a>
+
+    </div>
+  </section>
+
+</main>
+
+<!-- =====================================================================
+     PIE COMÚN
+     Idéntico en las 7 páginas: si lo cambias, cámbialo en todas.
+     ===================================================================== -->
+<footer>
+  <div class="container">
+
+    <div class="footer-grid">
+
+      <div>
+        <h3>Centro de Estudios Butarque</h3>
+        <p>Av. del Mediterráneo, 13, Local 3</p>
+        <p>28341 Valdemoro (Madrid)</p>
+        <p>Teléfono: <a href="tel:+34601251211">601 251 211</a></p>
+        <p>Formación y asesoramiento.</p>
+      </div>
+
+      <div>
+        <h3>Información</h3>
+        <ul>
+          <li><a href="index.html">Inicio</a></li>
+          <li><a href="quienes-somos.html">Quiénes somos</a></li>
+          <li><a href="cursos-gratuitos.html">Cursos gratuitos</a></li>
+          <li><a href="cursos-privados.html">Cursos privados</a></li>
+          <li><a href="contacto.html">Contacto</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Información legal</h3>
+        <ul>
+          <!-- PENDIENTE: los tres "#" siguientes no llevan a ningún sitio
+               hasta que existan las páginas legales -->
+          <li><a href="#">Aviso legal</a></li>
+          <li><a href="#">Política de privacidad</a></li>
+          <li><a href="#">Política de cookies</a></li>
+          <li><a href="quienes-somos.html#politica-calidad">Política de calidad</a></li>
+        </ul>
+      </div>
+
+    </div>
+
+    <div class="footer-bottom">
+      © <span data-year>2026</span> Centro de Estudios Butarque.
+      Todos los derechos reservados.
+    </div>
+
+  </div>
+</footer>
+
+<!-- Botón "volver arriba" (lo controla js/main.js) -->
+<button id="backToTop" aria-label="Volver arriba" title="Volver arriba">↑</button>
+
+</body>
+</html>

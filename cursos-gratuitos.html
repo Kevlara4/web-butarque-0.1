@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<!--
+  =======================================================================
+  PÁGINA: Cursos gratuitos (cursos-gratuitos.html)
+  Es la página "puerta": explica la formación online subvencionada y
+  lleva a las dos de detalle (desempleados y trabajadores).
+
+  DEPENDE DE: css/estilos.css · js/main.js · logo.png
+  IMÁGENES (assets/cursos/):
+    collage-cursos-gratuitos.png · titulos-oficiales.jpg
+    cursos-desempleados.jpg · cursos-trabajadores.jpg
+  Los iconos (fa-laptop, fa-clock...) son de Font Awesome.
+
+  CÓMO EDITARLA
+  - Textos: dentro de los bloques numerados 1 a 4 del <main>.
+  - Si cambias el nombre de una imagen, cámbialo también en su <img>.
+  =======================================================================
+-->
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Descubre los cursos gratuitos online de Centro de Formación Butarque para personas desempleadas y trabajadores en activo.">
+<title>Cursos gratuitos | Centro de Formación Butarque</title>
+<!-- Iconos (Font Awesome) -->
+<link rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+<!-- Estilos comunes de toda la web -->
+<link rel="stylesheet" href="css/estilos.css">
+<!-- Menú, desplegable, "volver arriba" y año del pie -->
+<script src="js/main.js" defer></script>
+
+<style>
+/* ===== ESTILOS PROPIOS DE "CURSOS GRATUITOS" ===== */
+
+.free-courses-page {
+  padding: 45px 0 75px;
+}
+
+/* 1. Imagen inicial (collage) */
+
+.free-courses-collage {
+  width: 100%;
+  max-width: 1050px;
+  margin: 0 auto 45px;
+  text-align: center;
+}
+
+.free-courses-collage img,
+.official-titles img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  border-radius: 12px;
+}
+
+/* 2. Introducción */
+
+.free-courses-intro {
+  max-width: 950px;
+  margin: 0 auto 55px;
+  text-align: center;
+}
+
+.free-courses-intro h1 {
+  font-size: clamp(30px, 4vw, 42px);
+  line-height: 1.2;
+  color: var(--red);
+  margin-bottom: 15px;
+}
+
+.free-courses-lead {
+  font-size: 19px;
+  color: var(--ink);
+  margin-bottom: 18px;
+}
+
+.free-courses-intro > p {
+  color: var(--muted);
+  margin-bottom: 12px;
+}
+
+.accreditation-note {
+  display: inline-block;
+  margin-top: 12px;
+  padding: 12px 20px;
+  border-radius: 10px;
+  background: var(--cream);
+  border-left: 4px solid var(--red);
+  color: var(--ink);
+  font-size: 14px;
+  text-align: left;
+}
+
+/* Ventajas de la formación online */
+
+.online-advantages {
+  max-width: 1000px;
+  margin: 35px auto 0;
+  padding: 30px 35px;
+  background: var(--cream);
+  border-radius: var(--radius);
+  text-align: left;
+}
+
+.online-advantages h2 {
+  color: var(--red);
+  font-size: 24px;
+  margin-bottom: 12px;
+}
+
+.online-advantages p {
+  color: var(--muted);
+  margin-bottom: 12px;
+}
+
+.advantages-list {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px 25px;
+  margin-top: 22px;
+}
+
+.advantage-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  font-size: 14px;
+  color: var(--ink);
+}
+
+.advantage-item i {
+  color: var(--red);
+  font-size: 19px;
+  margin-top: 3px;
+}
+
+/* 3. Imagen de títulos oficiales */
+
+.official-titles {
+  max-width: 850px;
+  margin: 0 auto 65px;
+  text-align: center;
+}
+
+/* 4. Acceso a los catálogos */
+
+.course-access {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.course-access-heading {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.course-access-heading h2 {
+  font-size: clamp(27px, 3.5vw, 36px);
+  margin-bottom: 10px;
+}
+
+.course-access-heading p {
+  color: var(--muted);
+}
+
+.course-access-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 35px;
+  align-items: start;
+}
+
+.course-access-card {
+  display: block;
+  position: relative;
+  overflow: hidden;
+  border-radius: 14px;
+  background: var(--cream);
+  box-shadow: var(--shadow);
+  transition: transform .25s ease, box-shadow .25s ease;
+}
+
+.course-access-card:hover {
+  transform: translateY(-7px);
+  box-shadow: 0 17px 38px rgba(90, 35, 35, .15);
+}
+
+.course-access-card img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  transition: transform .35s ease;
+}
+
+.course-access-card:hover img {
+  transform: scale(1.025);
+}
+
+.course-access-caption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 17px 20px;
+  background: var(--peach);
+  color: var(--red);
+  font-weight: bold;
+}
+
+.course-access-caption i {
+  font-size: 19px;
+}
+
+/* Responsive */
+
+@media (max-width: 700px) {
+  .free-courses-page { padding: 25px 0 50px; }
+  .free-courses-collage { margin-bottom: 35px; }
+  .free-courses-intro { margin-bottom: 40px; }
+  .free-courses-lead { font-size: 17px; }
+  .online-advantages { padding: 25px 20px; }
+  .advantages-list { grid-template-columns: 1fr; gap: 16px; }
+  .official-titles { margin-bottom: 45px; }
+
+  .course-access-grid {
+    grid-template-columns: 1fr;
+    gap: 28px;
+    max-width: 480px;
+    margin: auto;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- =====================================================================
+     CABECERA COMÚN
+     Es idéntica en las 7 páginas. Si cambias el menú, cámbialo en TODAS
+     (index, quienes-somos, cursos-gratuitos, cursos-desempleados,
+     cursos-trabajadores, cursos-privados y contacto).
+     La página actual lleva aria-current="page" (se pinta en rojo).
+     ===================================================================== -->
+<header>
+    <div class="container navbar">
+
+        <a href="index.html" class="brand">
+            <img src="logo.png" alt="Centro de Formación Butarque">
+        </a>
+
+        <nav class="nav-links" id="navLinks" aria-label="Menú principal">
+
+            <a href="index.html">Inicio</a>
+
+            <a href="quienes-somos.html">Quiénes somos</a>
+
+            <!-- Desplegable: el enlace va a cursos-gratuitos y la flecha abre el submenú -->
+            <div class="nav-dropdown">
+
+                <a href="cursos-gratuitos.html" class="nav-dropdown-toggle" aria-current="page">
+                    Cursos gratuitos
+                </a>
+
+                <button class="dropdown-arrow-button"
+                        id="coursesDropdown"
+                        aria-label="Desplegar cursos gratuitos"
+                        aria-expanded="false"
+                        aria-controls="coursesSubmenu">
+                    ▾
+                </button>
+
+                <div class="dropdown-menu" id="coursesSubmenu">
+                    <a href="cursos-desempleados.html">Desempleados</a>
+                    <a href="cursos-trabajadores.html">Trabajadores</a>
+                </div>
+
+            </div>
+
+            <a href="cursos-privados.html">Cursos privados</a>
+
+            <!-- Acceso al campus virtual (se abre en otra pestaña) -->
+            <a href="https://campusempleabilidad.com/centroestudiosbutarque/"
+               class="campus-link"
+               target="_blank"
+               rel="noopener noreferrer">
+                Ir al Campus
+            </a>
+
+            <a href="contacto.html">Contacto</a>
+
+        </nav>
+
+        <div class="nav-actions">
+
+            <!-- PENDIENTE: sustituir por los perfiles reales del centro
+                 (ahora apuntan a la portada de cada red social) -->
+            <div class="social-links">
+
+                <a href="https://www.instagram.com/"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   aria-label="Instagram">
+                    <i class="fa-brands fa-instagram"></i>
+                </a>
+
+                <a href="https://www.facebook.com/"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   aria-label="Facebook">
+                    <i class="fa-brands fa-facebook-f"></i>
+                </a>
+
+                <a href="https://x.com/"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   aria-label="X">
+                    <i class="fa-brands fa-x-twitter"></i>
+                </a>
+
+            </div>
+
+            <a class="whatsapp-link"
+               href="https://wa.me/34601251211"
+               target="_blank"
+               rel="noopener noreferrer"
+               aria-label="Escribir por WhatsApp">
+                <i class="fa-brands fa-whatsapp"></i>
+            </a>
+
+            <a class="phone-link" href="tel:+34601251211">
+                ☎ 601 251 211
+            </a>
+
+            <button class="menu-button"
+                    id="menuButton"
+                    aria-label="Abrir menú"
+                    aria-expanded="false"
+                    aria-controls="navLinks">
+                ☰
+            </button>
+
+        </div>
+
+    </div>
+</header>
+
+<main>
+
+  <section class="free-courses-page">
+    <div class="container">
+
+      <!-- 1. COLLAGE INICIAL -->
+
+      <div class="free-courses-collage">
+        <img
+          src="assets/cursos/collage-cursos-gratuitos.png"
+          alt="Cursos gratuitos online para personas ocupadas y desempleadas, títulos oficiales subvencionados e información para inscribirse">
+      </div>
+
+      <!-- 2. INFORMACIÓN SOBRE LOS CURSOS ONLINE -->
+
+      <div class="free-courses-intro">
+
+        <span class="eyebrow">Formación subvencionada</span>
+
+        <h1>Cursos Gratuitos ON-LINE</h1>
+
+        <p class="free-courses-lead">
+          Los cursos de e-learning puedes hacerlos donde quieras
+          y cuando quieras, sin horarios ni desplazamientos.
+        </p>
+
+        <p>
+          Completa tu formación y mejora tus competencias
+          y habilidades profesionales con nuestros cursos.
+        </p>
+
+        <p>
+          Somos un centro acreditado por el SEPE para la
+          impartición de cursos en modalidad de teleformación.
+        </p>
+
+        <div class="accreditation-note">
+          <strong>Formación para personas ocupadas y desempleadas.</strong>
+          Consulta las convocatorias y los requisitos de acceso
+          de cada curso.
+        </div>
+
+        <div class="online-advantages">
+
+          <h2>La ventaja de la formación online</h2>
+
+          <p>
+            Una de las principales ventajas de la formación online
+            es la flexibilidad. Puedes organizar tu aprendizaje
+            y avanzar desde el lugar que prefieras, sin necesidad
+            de desplazarte a un centro de formación.
+          </p>
+
+          <p>
+            Cada persona puede adaptar el estudio a sus
+            circunstancias personales y profesionales, facilitando
+            así la conciliación con otras actividades.
+          </p>
+
+          <p>
+            En nuestro centro trabajamos para ofrecer una
+            formación accesible, especializada y adaptada a
+            las necesidades de cada alumno.
+          </p>
+
+          <div class="advantages-list">
+
+            <div class="advantage-item">
+              <i class="fa-solid fa-laptop"></i>
+              <span>
+                <strong>Aprende desde cualquier lugar.</strong>
+                Accede a la formación a través de internet.
+              </span>
+            </div>
+
+            <div class="advantage-item">
+              <i class="fa-solid fa-clock"></i>
+              <span>
+                <strong>Flexibilidad.</strong>
+                Organiza tu tiempo de aprendizaje.
+              </span>
+            </div>
+
+            <div class="advantage-item">
+              <i class="fa-solid fa-graduation-cap"></i>
+              <span>
+                <strong>Mejora tus competencias.</strong>
+                Amplía tus conocimientos profesionales.
+              </span>
+            </div>
+
+            <div class="advantage-item">
+              <i class="fa-solid fa-briefcase"></i>
+              <span>
+                <strong>Impulsa tu futuro.</strong>
+                Mejora tus oportunidades profesionales.
+              </span>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. IMAGEN DE TÍTULOS OFICIALES -->
+
+      <div class="official-titles">
+        <img
+          src="assets/cursos/titulos-oficiales.jpg"
+          alt="Información sobre títulos oficiales del Ministerio, formación online con sesiones presenciales y cursos 100% gratuitos">
+      </div>
+
+      <!-- 4. ACCESO A LOS TIPOS DE CURSOS -->
+
+      <div class="course-access">
+
+        <div class="course-access-heading">
+          <span class="eyebrow">Encuentra tu formación</span>
+          <h2>¿A qué tipo de formación quieres acceder?</h2>
+          <p>Selecciona tu situación para consultar los cursos disponibles.</p>
+        </div>
+
+        <div class="course-access-grid">
+
+          <a href="cursos-desempleados.html"
+             class="course-access-card"
+             aria-label="Ver cursos para desempleados">
+
+            <img
+              src="assets/cursos/cursos-desempleados.jpg"
+              alt="Cursos para personas desempleadas, 100% subvencionados por la Comunidad de Madrid">
+
+            <div class="course-access-caption">
+              <span>Cursos para desempleados</span>
+              <i class="fa-solid fa-arrow-right"></i>
+            </div>
+
+          </a>
+
+          <a href="cursos-trabajadores.html"
+             class="course-access-card"
+             aria-label="Ver cursos para trabajadores en activo">
+
+            <img
+              src="assets/cursos/cursos-trabajadores.jpg"
+              alt="Cursos para trabajadores en activo, 100% subvencionados por la Comunidad de Madrid">
+
+            <div class="course-access-caption">
+              <span>Cursos para trabajadores en activo</span>
+              <i class="fa-solid fa-arrow-right"></i>
+            </div>
+
+          </a>
+
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+</main>
+
+<!-- =====================================================================
+     PIE COMÚN
+     Idéntico en las 7 páginas: si lo cambias, cámbialo en todas.
+     ===================================================================== -->
+<footer>
+  <div class="container">
+
+    <div class="footer-grid">
+
+      <div>
+        <h3>Centro de Estudios Butarque</h3>
+        <p>Av. del Mediterráneo, 13, Local 3</p>
+        <p>28341 Valdemoro (Madrid)</p>
+        <p>Teléfono: <a href="tel:+34601251211">601 251 211</a></p>
+        <p>Formación y asesoramiento.</p>
+      </div>
+
+      <div>
+        <h3>Información</h3>
+        <ul>
+          <li><a href="index.html">Inicio</a></li>
+          <li><a href="quienes-somos.html">Quiénes somos</a></li>
+          <li><a href="cursos-gratuitos.html">Cursos gratuitos</a></li>
+          <li><a href="cursos-privados.html">Cursos privados</a></li>
+          <li><a href="contacto.html">Contacto</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Información legal</h3>
+        <ul>
+          <!-- PENDIENTE: los tres "#" siguientes no llevan a ningún sitio
+               hasta que existan las páginas legales -->
+          <li><a href="#">Aviso legal</a></li>
+          <li><a href="#">Política de privacidad</a></li>
+          <li><a href="#">Política de cookies</a></li>
+          <li><a href="quienes-somos.html#politica-calidad">Política de calidad</a></li>
+        </ul>
+      </div>
+
+    </div>
+
+    <div class="footer-bottom">
+      © <span data-year>2026</span> Centro de Estudios Butarque.
+      Todos los derechos reservados.
+    </div>
+
+  </div>
+</footer>
+
+<!-- Botón "volver arriba" (lo controla js/main.js) -->
+<button id="backToTop" aria-label="Volver arriba" title="Volver arriba">↑</button>
+
+</body>
+</html>

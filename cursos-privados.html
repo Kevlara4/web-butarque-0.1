@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<!--
+  =======================================================================
+  PÁGINA: Cursos privados (cursos-privados.html)
+  DEPENDE DE: css/estilos.css · js/main.js · logo.png
+  IMÁGENES: assets/cursos/ (una por curso; las que faltan muestran el
+            aviso "IMAGEN PRÓXIMAMENTE")
+  FICHAS DE CURSO: cada tarjeta enlaza a una página de la carpeta cursos/
+
+  CÓMO AÑADIR UN CURSO
+  1. Copia una tarjeta completa  <a class="catalog-card"> ... </a>
+  2. Pégala dentro de <div class="catalog-grid">
+  3. Cambia: enlace (href), código, título y texto.
+  4. Foto: usa el bloque  <div class="catalog-card-image"><img ...></div>.
+     Mientras no haya foto, deja  <div class="catalog-card-image coming-soon">
+     con el texto IMAGEN PRÓXIMAMENTE.
+  Los estilos de las tarjetas están en css/estilos.css (punto 6).
+  =======================================================================
+-->
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Cursos privados del Centro de Estudios Butarque: ofimática, Excel, programación, nutrición y más. Bonificables con los créditos formativos de FUNDAE.">
+<title>Cursos privados | Centro de Estudios Butarque</title>
+<!-- Iconos (Font Awesome) -->
+<link rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+<!-- Estilos comunes de toda la web -->
+<link rel="stylesheet" href="css/estilos.css">
+<!-- Menú, desplegable, "volver arriba" y año del pie -->
+<script src="js/main.js" defer></script>
+
+<style>
+/* ===== ESTILOS PROPIOS DE "CURSOS PRIVADOS" ===== */
+
+.madrid-logo {
+  text-align: center;
+  margin: 0 auto 45px;
+}
+
+.madrid-logo img {
+  display: inline-block;
+  width: 210px;
+  max-width: 65%;
+  height: auto;
+  object-fit: contain;
+}
+
+.catalog-intro-note {
+  margin-top: 20px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- =====================================================================
+     CABECERA COMÚN
+     Es idéntica en las 7 páginas. Si cambias el menú, cámbialo en TODAS
+     (index, quienes-somos, cursos-gratuitos, cursos-desempleados,
+     cursos-trabajadores, cursos-privados y contacto).
+     La página actual lleva aria-current="page" (se pinta en rojo).
+     ===================================================================== -->
+<header>
+    <div class="container navbar">
+
+        <a href="index.html" class="brand">
+            <img src="logo.png" alt="Centro de Formación Butarque">
+        </a>
+
+        <nav class="nav-links" id="navLinks" aria-label="Menú principal">
+
+            <a href="index.html">Inicio</a>
+
+            <a href="quienes-somos.html">Quiénes somos</a>
+
+            <!-- Desplegable: el enlace va a cursos-gratuitos y la flecha abre el submenú -->
+            <div class="nav-dropdown">
+
+                <a href="cursos-gratuitos.html" class="nav-dropdown-toggle">
+                    Cursos gratuitos
+                </a>
+
+                <button class="dropdown-arrow-button"
+                        id="coursesDropdown"
+                        aria-label="Desplegar cursos gratuitos"
+                        aria-expanded="false"
+                        aria-controls="coursesSubmenu">
+                    ▾
+                </button>
+
+                <div class="dropdown-menu" id="coursesSubmenu">
+                    <a href="cursos-desempleados.html">Desempleados</a>
+                    <a href="cursos-trabajadores.html">Trabajadores</a>
+                </div>
+
+            </div>
+
+            <a href="cursos-privados.html" aria-current="page">Cursos privados</a>
+
+            <!-- Acceso al campus virtual (se abre en otra pestaña) -->
+            <a href="https://campusempleabilidad.com/centroestudiosbutarque/"
+               class="campus-link"
+               target="_blank"
+               rel="noopener noreferrer">
+                Ir al Campus
+            </a>
+
+            <a href="contacto.html">Contacto</a>
+
+        </nav>
+
+        <div class="nav-actions">
+
+            <!-- PENDIENTE: sustituir por los perfiles reales del centro
+                 (ahora apuntan a la portada de cada red social) -->
+            <div class="social-links">
+
+                <a href="https://www.instagram.com/"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   aria-label="Instagram">
+                    <i class="fa-brands fa-instagram"></i>
+                </a>
+
+                <a href="https://www.facebook.com/"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   aria-label="Facebook">
+                    <i class="fa-brands fa-facebook-f"></i>
+                </a>
+
+                <a href="https://x.com/"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   aria-label="X">
+                    <i class="fa-brands fa-x-twitter"></i>
+                </a>
+
+            </div>
+
+            <a class="whatsapp-link"
+               href="https://wa.me/34601251211"
+               target="_blank"
+               rel="noopener noreferrer"
+               aria-label="Escribir por WhatsApp">
+                <i class="fa-brands fa-whatsapp"></i>
+            </a>
+
+            <a class="phone-link" href="tel:+34601251211">
+                ☎ 601 251 211
+            </a>
+
+            <button class="menu-button"
+                    id="menuButton"
+                    aria-label="Abrir menú"
+                    aria-expanded="false"
+                    aria-controls="navLinks">
+                ☰
+            </button>
+
+        </div>
+
+    </div>
+</header>
+
+<main>
+
+  <section class="catalog-page">
+    <div class="container">
+
+      <!-- ENCABEZADO -->
+      <div class="section-heading">
+
+        <span class="eyebrow">Formación especializada</span>
+
+        <h1>Cursos Privados</h1>
+
+        <p>
+          Encuentra el CURSO que más se adapte a tus necesidades
+          y a tu ritmo de aprendizaje.
+        </p>
+
+        <p>
+          Nuestros mejores tutores te guiarán en todo momento
+          en tu formación.
+        </p>
+
+        <p class="catalog-intro-note">
+          <strong>
+            Nuestros cursos pueden ser bonificados mediante
+            los créditos formativos de FUNDAE.
+          </strong>
+        </p>
+
+      </div>
+
+      <!-- LOGO COMUNIDAD DE MADRID
+           REVISAR: estos son cursos PRIVADOS, así que quizá este logo
+           sobra (sugiere una subvención de la Comunidad de Madrid). -->
+      <div class="madrid-logo">
+        <img src="assets/cursos/comunidad-madrid.png" alt="Comunidad de Madrid">
+      </div>
+
+      <!-- CATÁLOGO -->
+      <div class="catalog-grid">
+
+        <!-- 1. OTROS CURSOS ONLINE -->
+        <a href="cursos/otros-cursos-online.html" class="catalog-card">
+          <div class="catalog-card-image coming-soon">IMAGEN PRÓXIMAMENTE</div>
+          <div class="catalog-card-info">
+            <span class="catalog-code">FORMACIÓN ONLINE</span>
+            <h3>Otros cursos ONLINE</h3>
+            <p>
+              Amplía tus conocimientos y completa tu formación
+              con cursos adaptados a tus necesidades y objetivos
+              profesionales.
+            </p>
+            <span class="catalog-card-link">Ver información del curso →</span>
+          </div>
+        </a>
+
+        <!-- 2. OFIMÁTICA -->
+        <a href="cursos/ofimatica.html" class="catalog-card">
+          <div class="catalog-card-image coming-soon">IMAGEN PRÓXIMAMENTE</div>
+          <div class="catalog-card-info">
+            <span class="catalog-code">ADGG053PO</span>
+            <h3>Ofimática</h3>
+            <p>
+              Completa tu formación en herramientas ofimáticas
+              y mejora tus competencias para desenvolverte
+              con mayor soltura en el entorno laboral.
+            </p>
+            <span class="catalog-card-link">Ver información del curso →</span>
+          </div>
+        </a>
+
+        <!-- 3. FUNDAMENTOS EXCEL -->
+        <a href="cursos/fundamentos-excel.html" class="catalog-card">
+          <div class="catalog-card-image">
+            <img src="assets/cursos/fundamentos-excel.jpg"
+                 alt="Fundamentos de Excel" loading="lazy">
+          </div>
+          <div class="catalog-card-info">
+            <span class="catalog-code">ADGG021PO</span>
+            <h3>Fundamentos Excel</h3>
+            <p>
+              Aprende los fundamentos de Excel y desarrolla
+              habilidades prácticas para mejorar tu manejo
+              de hojas de cálculo.
+            </p>
+            <span class="catalog-card-link">Ver información del curso →</span>
+          </div>
+        </a>
+
+        <!-- 4. TUTORIZACIÓN EN TELEFORMACIÓN -->
+        <a href="cursos/tutorizacion-teleformacion.html" class="catalog-card">
+          <div class="catalog-card-image coming-soon">IMAGEN PRÓXIMAMENTE</div>
+          <div class="catalog-card-info">
+            <span class="catalog-code">SSCE22</span>
+            <h3>Tutorización en Teleformación</h3>
+            <p>
+              Desarrolla competencias para acompañar, orientar
+              y realizar el seguimiento del alumnado
+              en entornos de formación online.
+            </p>
+            <span class="catalog-card-link">Ver información del curso →</span>
+          </div>
+        </a>
+
+        <!-- 5. NUTRICIÓN Y DIETÉTICA -->
+        <a href="cursos/nutricion-dietetica.html" class="catalog-card">
+          <div class="catalog-card-image">
+            <img src="assets/cursos/nutricion-dietetica.jpg"
+                 alt="Nutrición y Dietética" loading="lazy">
+          </div>
+          <div class="catalog-card-info">
+            <span class="catalog-code">SANP020PO</span>
+            <h3>Nutrición y Dietética</h3>
+            <p>
+              Adquiere conocimientos sobre alimentación,
+              nutrición y hábitos saludables para ampliar
+              tus competencias profesionales.
+            </p>
+            <span class="catalog-card-link">Ver información del curso →</span>
+          </div>
+        </a>
+
+        <!-- 6. MONITOR DE TIEMPO LIBRE -->
+        <a href="cursos/monitor-tiempo-libre.html" class="catalog-card">
+          <div class="catalog-card-image coming-soon">IMAGEN PRÓXIMAMENTE</div>
+          <div class="catalog-card-info">
+            <span class="catalog-code">SSCB012PO</span>
+            <h3>Monitor de Tiempo Libre</h3>
+            <p>
+              Mejora tus habilidades para organizar y dinamizar
+              actividades de ocio y tiempo libre dirigidas
+              a diferentes grupos.
+            </p>
+            <span class="catalog-card-link">Ver información del curso →</span>
+          </div>
+        </a>
+
+        <!-- 7. EXCEL AVANZADO -->
+        <a href="cursos/excel-avanzado.html" class="catalog-card">
+          <div class="catalog-card-image">
+            <img src="assets/cursos/excel-avanzado.jpg"
+                 alt="Excel Avanzado" loading="lazy">
+          </div>
+          <div class="catalog-card-info">
+            <span class="catalog-code">ADGG020PO</span>
+            <h3>Excel Avanzado</h3>
+            <p>
+              Profundiza en las funcionalidades avanzadas
+              de Excel y mejora tu capacidad para gestionar
+              y analizar datos.
+            </p>
+            <span class="catalog-card-link">Ver información del curso →</span>
+          </div>
+        </a>
+
+        <!-- 8. ANALISTA PROGRAMADOR COBOL -->
+        <a href="cursos/analista-programador-cobol.html" class="catalog-card">
+          <div class="catalog-card-image">
+            <img src="assets/cursos/analista-programador-cobol.jpg"
+                 alt="Analista Programador COBOL" loading="lazy">
+          </div>
+          <div class="catalog-card-info">
+            <span class="catalog-code">IFCD003PO</span>
+            <h3>Analista Programador COBOL</h3>
+            <p>
+              Amplía tus conocimientos de programación
+              y desarrolla competencias técnicas para
+              mejorar tu perfil profesional.
+            </p>
+            <span class="catalog-card-link">Ver información del curso →</span>
+          </div>
+        </a>
+
+        <!-- 9. ANÁLISIS Y PROGRAMACIÓN EN JAVA -->
+        <a href="cursos/analisis-programacion-java.html" class="catalog-card">
+          <div class="catalog-card-image">
+            <img src="assets/cursos/programacion-java.jpg"
+                 alt="Análisis y Programación en Java" loading="lazy">
+          </div>
+          <div class="catalog-card-info">
+            <span class="catalog-code">IFCD004PO</span>
+            <h3>Análisis y Programación en JAVA</h3>
+            <p>
+              Aprende conceptos de programación en Java
+              y refuerza tus habilidades para afrontar
+              nuevos retos en el ámbito tecnológico.
+            </p>
+            <span class="catalog-card-link">Ver información del curso →</span>
+          </div>
+        </a>
+
+      </div>
+
+    </div>
+  </section>
+
+</main>
+
+<!-- =====================================================================
+     PIE COMÚN
+     Idéntico en las 7 páginas: si lo cambias, cámbialo en todas.
+     ===================================================================== -->
+<footer>
+  <div class="container">
+
+    <div class="footer-grid">
+
+      <div>
+        <h3>Centro de Estudios Butarque</h3>
+        <p>Av. del Mediterráneo, 13, Local 3</p>
+        <p>28341 Valdemoro (Madrid)</p>
+        <p>Teléfono: <a href="tel:+34601251211">601 251 211</a></p>
+        <p>Formación y asesoramiento.</p>
+      </div>
+
+      <div>
+        <h3>Información</h3>
+        <ul>
+          <li><a href="index.html">Inicio</a></li>
+          <li><a href="quienes-somos.html">Quiénes somos</a></li>
+          <li><a href="cursos-gratuitos.html">Cursos gratuitos</a></li>
+          <li><a href="cursos-privados.html">Cursos privados</a></li>
+          <li><a href="contacto.html">Contacto</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Información legal</h3>
+        <ul>
+          <!-- PENDIENTE: los tres "#" siguientes no llevan a ningún sitio
+               hasta que existan las páginas legales -->
+          <li><a href="#">Aviso legal</a></li>
+          <li><a href="#">Política de privacidad</a></li>
+          <li><a href="#">Política de cookies</a></li>
+          <li><a href="quienes-somos.html#politica-calidad">Política de calidad</a></li>
+        </ul>
+      </div>
+
+    </div>
+
+    <div class="footer-bottom">
+      © <span data-year>2026</span> Centro de Estudios Butarque.
+      Todos los derechos reservados.
+    </div>
+
+  </div>
+</footer>
+
+<!-- Botón "volver arriba" (lo controla js/main.js) -->
+<button id="backToTop" aria-label="Volver arriba" title="Volver arriba">↑</button>
+
+</body>
+</html>
